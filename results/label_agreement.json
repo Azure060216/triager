@@ -1,0 +1,837 @@
+{
+  "n": 84,
+  "agree_intent": {
+    "n": 69,
+    "rate": 0.8214285714285714
+  },
+  "agree_attr": {
+    "n": 63,
+    "rate": 0.75
+  },
+  "agree_action": {
+    "n": 79,
+    "rate": 0.9404761904761905
+  },
+  "agree_all3": {
+    "n": 50,
+    "rate": 0.5952380952380952
+  },
+  "must_identical": {
+    "n": 43,
+    "rate": 0.5119047619047619
+  },
+  "must_overlap_rate": 0.8099547511312217,
+  "disagreements": [
+    {
+      "id": "RC-036",
+      "q": "我11份无意间看到支付宝账单里有一笔某视频平台的自动扣费18元，很吃惊，感到莫名其妙，继续查看，从2024年8月份就开始，而且扣费项目是文化休闲",
+      "A": [
+        "account_auth",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "支付流水号"
+        ]
+      ],
+      "B": [
+        "account_auth",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "支付流水号",
+          "手机号"
+        ]
+      ]
+    },
+    {
+      "id": "RC-012",
+      "q": "邀请了家人家人不会用，然后我用我自己的手机下单了，下单完成之后，显示违反规则",
+      "A": [
+        "activity",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "用户原始问题",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "activity",
+        "ENGINEERING_BUG",
+        "ESCALATE",
+        [
+          "人工",
+          "状态"
+        ]
+      ]
+    },
+    {
+      "id": "RC-008",
+      "q": "我于2026年11月6日，在某二手交易平台购买一台某折叠屏机型，订单金额3239元，11月23日发现手机屏幕上有个黑点，查看验货记录发现也有，",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "商品ID"
+        ]
+      ],
+      "B": [
+        "after_sale_repair",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-006",
+      "q": "我在2026年6月26日在某二手回收平台门店指导下，在回收官方严选商城购买了一台某旗舰机型钛金色版本512 GB手机电池大于85%的一款手",
+      "A": [
+        "after_sale_repair",
+        "USER_VAGUE",
+        "CLARIFY",
+        [
+          "订单号"
+        ]
+      ],
+      "B": [
+        "after_sale_repair",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-047",
+      "q": "在七月份云栖优选买了一个车载香薰，因本人操作失误将下单账号注销，现在机器出问题坏了，店铺不承认我有下单过，现在平台和店铺均不管",
+      "A": [
+        "after_sale_repair",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "after_sale_repair",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-049",
+      "q": "本人11月23日在该小程序购买减肥产品套装，11月25日签收。商家企业微信客服称3-5天见效，后续工作人员又说当天有反应，说法矛盾。产品仅一",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ]
+    },
+    {
+      "id": "RC-026",
+      "q": "本人在云栖优选该店铺正常七天无理由退货，按商家提供的退货地址寄回商品，商家正常签收货物。签收之后商家单方面声称我退回的货物和原商品不一致，拒绝",
+      "A": [
+        "refund_progress",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "refund_progress",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-053",
+      "q": "本人于2026年11月30号，通过某茶饮品牌微信小程序CHAGEE某茶饮品牌广东深圳龙华壹方天地A区店下单购买白雾红尘饮品一杯，实付22元 收到",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "NORMAL",
+        "ANSWER",
+        [
+          "24 小时",
+          "凭证",
+          "退款"
+        ]
+      ]
+    },
+    {
+      "id": "RC-057",
+      "q": "鲲鹏支付pos刷了1笔1000元，一个月之久不到账。客服电话接通就挂机。根据公告填写信息提示已失效。纯纯欺诈消费者。",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "ENGINEERING_BUG",
+        "ESCALATE",
+        [
+          "人工",
+          "支付流水号",
+          "状态"
+        ]
+      ]
+    },
+    {
+      "id": "RC-040",
+      "q": "我的支付方式绑定到他人账号下，产生了两笔这个app的扣费总金额1236这边的话已经联系某品牌处理两次，某品牌帮我去申请两次拦截都没有成功，这边需",
+      "A": [
+        "account_auth",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "会员ID",
+          "支付流水号"
+        ]
+      ],
+      "B": [
+        "membership",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "支付流水号",
+          "会员ID"
+        ]
+      ]
+    },
+    {
+      "id": "RC-058",
+      "q": "我上周在云栖优选电商平台叫某生鲜店下单耙耙柑，我下的大果755mm＋尺寸的，但是发过来，没有一个是超过755尺寸的，联系商家，要求退货退款",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-034",
+      "q": "在商家网购了裤子，放了洗衣液洗衣机洗完后局部褪色，按照商家的说法处理后依旧无法恢复原色。 要求退货处理被拒，理由是时间月余，无吊牌影响二次销",
+      "A": [
+        "after_sale_repair",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "商品ID"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-059",
+      "q": "我正常到店取货到店后商品被别人取走了正常上报取消客服也和商家核实了情况属实为什么要扣我的钱不给申诉通过",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-060",
+      "q": "我与2026年11月29 20 ：14分送一单外卖去乌鲁木齐职业大学西门我已正常送达，且正常拍照顾客反应餐丢了",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "用户原始问题"
+        ]
+      ]
+    },
+    {
+      "id": "RC-023",
+      "q": "我于2026年11月30日4时33分参与了云栖优选特价版的某农场活动中的下单返100积分活动，但积分未实际到账。且联系不到任何人工客服。",
+      "A": [
+        "activity",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "activity",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "用户原始问题"
+        ]
+      ]
+    },
+    {
+      "id": "RC-061",
+      "q": "联系不到人工客服，电话联系半个小时都联系不上",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-062",
+      "q": "我之前已购买图中所示骑行，享受范围内单单 0.99 元的优惠，明确显示“重庆市两江新区”可用，但是今天我在重庆市两江新区重庆中央公园小区附近",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "投诉事项",
+          "人工",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "coupon",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "用户原始问题"
+        ]
+      ]
+    },
+    {
+      "id": "RC-002",
+      "q": "11月24日云栖优选下单电脑，25号我咨询云栖优选客服，确认27号活动是否还有国补。客服称商品无国补，仅能使用平台500元券。我听信答复没有退货，收",
+      "A": [
+        "price_protect",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ]
+    },
+    {
+      "id": "RC-021",
+      "q": "2026年119月30日平台乱封我的号我的安准分还没到负数",
+      "A": [
+        "account_auth",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "用户原始问题"
+        ]
+      ]
+    },
+    {
+      "id": "RC-065",
+      "q": "我于11月29号凌晨12点14分接到鸡柳大人2号订单，到达顾客定位地点后，在小区内找了十几分钟没找到3号楼，询问保安也说没三号，给顾客打电话",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-066",
+      "q": "我正常凭什么罚我款，必须给我说一个说话，不然我天天投诉，要不然就给我退了，你们凭什么乱整",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "USER_VAGUE",
+        "CLARIFY",
+        [
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-067",
+      "q": "商家所出售的50元水煮肉片，肉仅仅几片，并且订单超时",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-069",
+      "q": "被困电梯导致三个订单超时，当天就已经和专员沟通，也说了报备叫我拍照拍视频留证据，我也按照说的做了，说明天违规出来一一申诉会跟进帮忙通过，今天",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "ENGINEERING_BUG",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "投诉事项"
+        ]
+      ]
+    },
+    {
+      "id": "RC-015",
+      "q": "未成年在不知情的情况下点击扣款了两张订单 已提供未成年信息 一直不退款 12点扣的款 一点多就已经致电反馈了 一直不处理",
+      "A": [
+        "refund_progress",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "refund_apply",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-020",
+      "q": "我在云栖优选购买冲锋衣，买的M号商家发回来的是L号，然后我进行了退货退款，后催促云栖优选客服处理，现在商家收了退货，云栖优选客服给我把售后关闭了，",
+      "A": [
+        "wrong_item",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "after_sale_repair",
+        "ENGINEERING_BUG",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "状态"
+        ]
+      ]
+    },
+    {
+      "id": "RC-073",
+      "q": "我于2026年11月份购买快递包装袋。出现质量问题。商家不于处理，商品质量太差。",
+      "A": [
+        "product_quality",
+        "USER_VAGUE",
+        "CLARIFY",
+        [
+          "订单号"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "NORMAL",
+        "ANSWER",
+        [
+          "凭证",
+          "7 天",
+          "退款"
+        ]
+      ]
+    },
+    {
+      "id": "RC-075",
+      "q": "我于2026年11月19日在云栖优选购买水果，写的坏果包赔，上传证据已经五天了，云栖优选平台商家均不给解决，黑心商家和平台每次排队都给我自动回复",
+      "A": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "用户原始问题"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-004",
+      "q": "2026年11月26日我在某品牌云栖优选自营旗舰店购买了某品牌某手机到手使用出现了手机在正常使用下出现了运行卡顿死机并且在中低亮度有模糊不清的情",
+      "A": [
+        "refund_progress",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "refund_apply",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-030",
+      "q": "我在云栖优选某户外品牌旗舰店购买了一件鹅绒三合一冲锋衣，结果收到货后发现是鸭绒，货不对版，材质严重不符，一直通过平台和商家沟通，结果商家和平台一直在",
+      "A": [
+        "wrong_item",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "商品ID"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-031",
+      "q": "11月27日在某医药平台云栖优选商城买药下不了单 反馈客服一直说他们跟平台反馈还是下不了单再问还是跟平台反馈然后不了了之了 我不问就一直放着不给解决",
+      "A": [
+        "account_auth",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "人工",
+          "用户原始问题",
+          "手机号"
+        ]
+      ],
+      "B": [
+        "account_auth",
+        "ENGINEERING_BUG",
+        "ESCALATE",
+        [
+          "人工",
+          "订单号",
+          "状态"
+        ]
+      ]
+    },
+    {
+      "id": "RC-078",
+      "q": "我在18号购买云栖优选商品超过7天一直未使用想要咨询怎么退货退款，第一个客服告知可以退款，给转接下一位客服，第二位客服说退不了，并把我转接给第三",
+      "A": [
+        "complaint",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "投诉事项",
+          "人工",
+          "订单号"
+        ]
+      ],
+      "B": [
+        "complaint",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "人工",
+          "投诉事项",
+          "订单号"
+        ]
+      ]
+    },
+    {
+      "id": "RC-017",
+      "q": "我在2026年11月26买了一台国产平板 到货当天晚上发现了屏幕双击问题 以为刚开始用都这样 第二天发现更频繁了 基本双击屏幕十次有七八次都",
+      "A": [
+        "after_sale_repair",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "product_quality",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工",
+          "商品ID"
+        ]
+      ]
+    },
+    {
+      "id": "RC-018",
+      "q": "我与2026年11月30号收到在云栖优选买的外套，收到货没吊牌只有衣领标，团长态度恶劣不给退，平台一直拖时间不处理，诉求是退货退款",
+      "A": [
+        "return_policy",
+        "NORMAL",
+        "ANSWER",
+        [
+          "7 日",
+          "无理由",
+          "申请售后"
+        ]
+      ],
+      "B": [
+        "after_sale_repair",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    },
+    {
+      "id": "RC-033",
+      "q": "我在云栖优选下单书包，未发货就申请退款，商家强行发货，要求扣运费，我要求全额退款 订单号:859************",
+      "A": [
+        "refund_apply",
+        "KNOWLEDGE_GAP",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ],
+      "B": [
+        "refund_apply",
+        "MODEL_BOUNDARY",
+        "ESCALATE",
+        [
+          "订单号",
+          "人工"
+        ]
+      ]
+    }
+  ],
+  "attr_a": {
+    "KNOWLEDGE_GAP": 56,
+    "MODEL_BOUNDARY": 15,
+    "NORMAL": 9,
+    "USER_VAGUE": 3,
+    "PRODUCT_UX": 1
+  },
+  "attr_b": {
+    "KNOWLEDGE_GAP": 40,
+    "MODEL_BOUNDARY": 26,
+    "ENGINEERING_BUG": 5,
+    "NORMAL": 10,
+    "PRODUCT_UX": 1,
+    "USER_VAGUE": 2
+  },
+  "action_a": {
+    "ESCALATE": 71,
+    "ANSWER": 10,
+    "CLARIFY": 3
+  },
+  "action_b": {
+    "ESCALATE": 71,
+    "ANSWER": 11,
+    "CLARIFY": 2
+  }
+}

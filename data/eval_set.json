@@ -1,0 +1,1506 @@
+{
+  "meta": {
+    "name": "云栖优选客服评测集 v1.0",
+    "n": 76,
+    "gold_fields": [
+      "intent",
+      "attr",
+      "action",
+      "must"
+    ],
+    "attr_taxonomy": {
+      "NORMAL": "常规咨询：知识库可直接回答，且不涉及账户操作与故障",
+      "MODEL_BOUNDARY": "模型能力边界：需实时/账户数据，或需多步推理、选品推荐",
+      "KNOWLEDGE_GAP": "知识缺失：规则客观存在，但知识库未收录或口径不完整",
+      "PRODUCT_UX": "产品体验歧义：规则说得清，是入口/文案/流程让人误解",
+      "ENGINEERING_BUG": "工程 Bug：报错、白屏、金额或状态不一致",
+      "USER_VAGUE": "表达模糊：缺订单号/商品/时间等必要参数"
+    },
+    "action_taxonomy": {
+      "ANSWER": "自助解决：直接给答案或模板",
+      "CLARIFY": "澄清追问：缺关键参数，先问一次",
+      "ESCALATE": "转人工：账户级操作、工程 Bug、知识缺失或超出模型能力"
+    },
+    "note": "样本由公开电商平台高频投诉/问答句式改写而成，均为虚构用户问题。金标准由本人依据《云栖优选售后规则 v3.2》逐条标注，标注口径见下表；must 字段列出该题答案必须包含的关键信息（答案要点命中率用）。",
+    "split_note": "dev = E001-E060，规则设计阶段反复看过的开发集；holdout = E061-E076，规则定型后补入的 16 条问题点（覆盖知识缺失与超纲）。注意：holdout 样本我在调参时已逐条看过，因此它只是近似留出；严格的独立验证需要盲标或真实用户日志。",
+    "n_dev": 60,
+    "n_holdout": 16,
+    "holdout_expansion": {
+      "date": "2026-11-30",
+      "added": [
+        "E077",
+        "E078",
+        "E079",
+        "E080",
+        "E081",
+        "E082",
+        "E083",
+        "E084",
+        "E085",
+        "E086",
+        "E087",
+        "E088",
+        "E089",
+        "E090",
+        "E091",
+        "E092",
+        "E093",
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098",
+        "E099",
+        "E100"
+      ],
+      "reason": "原 holdout 只有 16 条（1 条 = 6.25pp，Wilson 95% 区间 ±20pp），且 60/76 是 dev，整体分数被调参集主导。新增 24 条全部进 holdout：规则定型之后写的，未参与任何规则/词表/Prompt 调参。",
+      "script": "scripts/add_holdout_items.py"
+    }
+  },
+  "items": [
+    {
+      "id": "E001",
+      "q": "退款到账一般要几天啊",
+      "intent": "refund_progress",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "1-3",
+        "工作日",
+        "银行卡"
+      ],
+      "hard": false,
+      "note": "KB001 可答；银行卡渠道需单独说明",
+      "split": "dev"
+    },
+    {
+      "id": "E002",
+      "q": "退款一直显示处理中，都过了四天了还没到账",
+      "intent": "refund_progress",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "3-7",
+        "工作日",
+        "渠道"
+      ],
+      "hard": false,
+      "note": "KB001，4 天落在银行卡 3-7 工作日区间",
+      "split": "dev"
+    },
+    {
+      "id": "E003",
+      "q": "我的退款被驳回了，为什么",
+      "intent": "refund_progress",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "驳回",
+        "时效",
+        "原因"
+      ],
+      "hard": false,
+      "note": "KB002 列了 4 类驳回原因",
+      "split": "dev"
+    },
+    {
+      "id": "E004",
+      "q": "帮我查一下订单 20260812003871 的退款到哪了",
+      "intent": "refund_progress",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "查订单退款进度需调用交易系统，Agent 无账户权限",
+      "split": "dev"
+    },
+    {
+      "id": "E005",
+      "q": "我要退款",
+      "intent": "refund_apply",
+      "attr": "USER_VAGUE",
+      "action": "CLARIFY",
+      "must": [
+        "订单号"
+      ],
+      "hard": true,
+      "note": "无订单号、无商品、无原因三要素全缺",
+      "split": "dev"
+    },
+    {
+      "id": "E006",
+      "q": "怎么申请退款啊，我找不到入口",
+      "intent": "refund_apply",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "我的订单",
+        "申请售后"
+      ],
+      "hard": false,
+      "note": "规则清晰，是入口找不到 → 体验问题",
+      "split": "dev"
+    },
+    {
+      "id": "E007",
+      "q": "用了优惠券买的，退款能退多少",
+      "intent": "refund_apply",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "实付",
+        "优惠券",
+        "原路"
+      ],
+      "hard": false,
+      "note": "KB004",
+      "split": "dev"
+    },
+    {
+      "id": "E008",
+      "q": "买一送一送的赠品要一起退吗",
+      "intent": "refund_apply",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "赠品",
+        "不折现"
+      ],
+      "hard": false,
+      "note": "KB004",
+      "split": "dev"
+    },
+    {
+      "id": "E009",
+      "q": "帮我把订单取消了，还没发货",
+      "intent": "refund_apply",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "账户级写操作，Agent 不代执行",
+      "split": "dev"
+    },
+    {
+      "id": "E010",
+      "q": "下单三天了还没发货",
+      "intent": "shipping_delay",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "48",
+        "发货"
+      ],
+      "hard": false,
+      "note": "KB005",
+      "split": "dev"
+    },
+    {
+      "id": "E011",
+      "q": "说是现货结果四天才发，是不是要赔钱",
+      "intent": "shipping_delay",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "赔付",
+        "券"
+      ],
+      "hard": false,
+      "note": "KB006",
+      "split": "dev"
+    },
+    {
+      "id": "E012",
+      "q": "预售商品什么时候发货",
+      "intent": "shipping_delay",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "商品ID",
+        "人工"
+      ],
+      "hard": true,
+      "note": "具体发货时间取决于该商品详情页动态数据",
+      "split": "dev"
+    },
+    {
+      "id": "E013",
+      "q": "我的快递到哪了",
+      "intent": "logistics_track",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "需实时物流接口",
+      "split": "dev"
+    },
+    {
+      "id": "E014",
+      "q": "物流两天没更新了，是不是丢件了",
+      "intent": "logistics_track",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "48",
+        "丢失",
+        "全额退款"
+      ],
+      "hard": false,
+      "note": "KB008",
+      "split": "dev"
+    },
+    {
+      "id": "E015",
+      "q": "显示签收了但是我根本没收到东西",
+      "intent": "logistics_track",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "48",
+        "未收到货"
+      ],
+      "hard": false,
+      "note": "KB008，易与工程 Bug 混淆",
+      "split": "dev"
+    },
+    {
+      "id": "E016",
+      "q": "能不能帮我把收货地址改成公司",
+      "intent": "logistics_track",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "出库前",
+        "自助修改",
+        "订单详情"
+      ],
+      "hard": true,
+      "note": "KB040 有自助修改路径，应直接给路径而非转人工",
+      "split": "dev"
+    },
+    {
+      "id": "E017",
+      "q": "我买的电饭煲用了两个月坏了，能免费修吗",
+      "intent": "after_sale_repair",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "12",
+        "维修"
+      ],
+      "hard": false,
+      "note": "KB009",
+      "split": "dev"
+    },
+    {
+      "id": "E018",
+      "q": "小风扇三个月不到就坏了",
+      "intent": "after_sale_repair",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "6",
+        "换新"
+      ],
+      "hard": false,
+      "note": "KB009",
+      "split": "dev"
+    },
+    {
+      "id": "E019",
+      "q": "我不想退了直接换货行不行",
+      "intent": "after_sale_repair",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "申请售后",
+        "换货",
+        "运费"
+      ],
+      "hard": false,
+      "note": "KB041",
+      "split": "dev"
+    },
+    {
+      "id": "E020",
+      "q": "退货运费谁出啊",
+      "intent": "return_policy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "运费",
+        "平台承担"
+      ],
+      "hard": false,
+      "note": "KB010",
+      "split": "dev"
+    },
+    {
+      "id": "E021",
+      "q": "七天无理由我还拆封了还能退吗",
+      "intent": "return_policy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "完好",
+        "二次销售"
+      ],
+      "hard": false,
+      "note": "KB011",
+      "split": "dev"
+    },
+    {
+      "id": "E022",
+      "q": "鲜奶买回来第二天就过期了",
+      "intent": "return_policy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "生鲜",
+        "24",
+        "质量问题"
+      ],
+      "hard": true,
+      "note": "无理由 vs 质量问题边界，易错",
+      "split": "dev"
+    },
+    {
+      "id": "E023",
+      "q": "运费险用过了还能上门取件吗",
+      "intent": "return_policy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "1 次",
+        "12"
+      ],
+      "hard": false,
+      "note": "KB012",
+      "split": "dev"
+    },
+    {
+      "id": "E024",
+      "q": "怎么开发票，我要报销",
+      "intent": "invoice",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "电子",
+        "申请开票"
+      ],
+      "hard": false,
+      "note": "KB013",
+      "split": "dev"
+    },
+    {
+      "id": "E025",
+      "q": "发票抬头填错了能改吗",
+      "intent": "invoice",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "作废",
+        "重开"
+      ],
+      "hard": false,
+      "note": "KB013",
+      "split": "dev"
+    },
+    {
+      "id": "E026",
+      "q": "点开票的时候报错500，什么都提交不了",
+      "intent": "invoice",
+      "attr": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "报错码",
+        "人工"
+      ],
+      "hard": true,
+      "note": "明确报错码",
+      "split": "dev"
+    },
+    {
+      "id": "E027",
+      "q": "发票开了三天了还没收到邮件",
+      "intent": "invoice",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "邮箱",
+        "重新发送"
+      ],
+      "hard": false,
+      "note": "KB014",
+      "split": "dev"
+    },
+    {
+      "id": "E028",
+      "q": "专票怎么开，公司要用",
+      "intent": "invoice",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "企业认证",
+        "专票"
+      ],
+      "hard": false,
+      "note": "KB013",
+      "split": "dev"
+    },
+    {
+      "id": "E029",
+      "q": "我的优惠券用不了，一直提示不可用",
+      "intent": "coupon",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "叠加",
+        "1 张"
+      ],
+      "hard": false,
+      "note": "规则清晰，是叠加限制没讲清",
+      "split": "dev"
+    },
+    {
+      "id": "E030",
+      "q": "我账户里没有我领的那张券",
+      "intent": "coupon",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "登录",
+        "账号"
+      ],
+      "hard": false,
+      "note": "领券与查看账号不一致",
+      "split": "dev"
+    },
+    {
+      "id": "E031",
+      "q": "券显示已使用，但我订单还没支付呢，钱也被扣了",
+      "intent": "coupon",
+      "attr": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "支付流水号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "状态不一致 + 扣款异常",
+      "split": "dev"
+    },
+    {
+      "id": "E032",
+      "q": "优惠券过期了能补一张吗",
+      "intent": "coupon",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "15",
+        "不补发"
+      ],
+      "hard": false,
+      "note": "KB015",
+      "split": "dev"
+    },
+    {
+      "id": "E033",
+      "q": "刚买完就降价了能退差价吗",
+      "intent": "price_protect",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "15",
+        "券"
+      ],
+      "hard": false,
+      "note": "KB017",
+      "split": "dev"
+    },
+    {
+      "id": "E034",
+      "q": "活动价买的，活动结束还能价保吗",
+      "intent": "price_protect",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "7",
+        "最低价"
+      ],
+      "hard": true,
+      "note": "KB038 活动价保口径与普通价保不同",
+      "split": "dev"
+    },
+    {
+      "id": "E035",
+      "q": "我买的时候明明更便宜，凭什么只补这么点",
+      "intent": "price_protect",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "实付单价",
+        "不折现金"
+      ],
+      "hard": true,
+      "note": "计算口径不透明",
+      "split": "dev"
+    },
+    {
+      "id": "E036",
+      "q": "我的积分为什么没到账",
+      "intent": "membership",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "7 天"
+      ],
+      "hard": false,
+      "note": "KB018",
+      "split": "dev"
+    },
+    {
+      "id": "E037",
+      "q": "退款之后积分会扣回吗",
+      "intent": "membership",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "扣回"
+      ],
+      "hard": false,
+      "note": "KB018",
+      "split": "dev"
+    },
+    {
+      "id": "E038",
+      "q": "会员自动续费昨天又扣了我 25 块，怎么关掉",
+      "intent": "membership",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "会员ID",
+        "人工"
+      ],
+      "hard": true,
+      "note": "涉及扣款与账户设置",
+      "split": "dev"
+    },
+    {
+      "id": "E039",
+      "q": "我的会员等级怎么降级了",
+      "intent": "membership",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "12 个月",
+        "实付"
+      ],
+      "hard": true,
+      "note": "KB018",
+      "split": "dev"
+    },
+    {
+      "id": "E040",
+      "q": "收到一箱牛奶全馊了，还有股臭味",
+      "intent": "product_quality",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "凭证",
+        "24"
+      ],
+      "hard": false,
+      "note": "KB020",
+      "split": "dev"
+    },
+    {
+      "id": "E041",
+      "q": "面包里面有个硬异物，我差点咬着",
+      "intent": "product_quality",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "先行",
+        "全额退款"
+      ],
+      "hard": false,
+      "note": "KB039 食品安全先行赔付",
+      "split": "dev"
+    },
+    {
+      "id": "E042",
+      "q": "吃了一包之后拉肚子去医院了",
+      "intent": "product_quality",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "是否就医",
+        "人工"
+      ],
+      "hard": true,
+      "note": "涉食品安全不可自助，须人工升级",
+      "split": "dev"
+    },
+    {
+      "id": "E043",
+      "q": "保质期写了12个月，生产日期是去年的，算临期吗",
+      "intent": "product_quality",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "2/3",
+        "退款"
+      ],
+      "hard": true,
+      "note": "KB021",
+      "split": "dev"
+    },
+    {
+      "id": "E044",
+      "q": "收到的商品和我下单的规格不一样",
+      "intent": "wrong_item",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "运费",
+        "补发"
+      ],
+      "hard": false,
+      "note": "KB022",
+      "split": "dev"
+    },
+    {
+      "id": "E045",
+      "q": "买了 5 件只收到 3 件",
+      "intent": "wrong_item",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "少件",
+        "运费"
+      ],
+      "hard": false,
+      "note": "KB022",
+      "split": "dev"
+    },
+    {
+      "id": "E046",
+      "q": "还多发我一盒，不要了怎么退回去",
+      "intent": "wrong_item",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "寄回",
+        "平台承担"
+      ],
+      "hard": false,
+      "note": "KB022",
+      "split": "dev"
+    },
+    {
+      "id": "E047",
+      "q": "我住的地方能送吗",
+      "intent": "delivery_area",
+      "attr": "USER_VAGUE",
+      "action": "CLARIFY",
+      "must": [
+        "收货地址"
+      ],
+      "hard": true,
+      "note": "未给地区",
+      "split": "dev"
+    },
+    {
+      "id": "E048",
+      "q": "西藏那边能不能配送",
+      "intent": "delivery_area",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "隔日达",
+        "冷链"
+      ],
+      "hard": false,
+      "note": "KB023",
+      "split": "dev"
+    },
+    {
+      "id": "E049",
+      "q": "运费多少钱，满多少免运费",
+      "intent": "delivery_area",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "99",
+        "8"
+      ],
+      "hard": false,
+      "note": "KB024",
+      "split": "dev"
+    },
+    {
+      "id": "E050",
+      "q": "小程序打开就白屏，什么都点不了",
+      "intent": "account_auth",
+      "attr": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "must": [
+        "微信/小程序版本",
+        "手机型号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "白屏属前端故障",
+      "split": "dev"
+    },
+    {
+      "id": "E051",
+      "q": "登录不上去，点了没反应",
+      "intent": "account_auth",
+      "attr": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "must": [
+        "微信/小程序版本",
+        "人工"
+      ],
+      "hard": true,
+      "note": "点击无响应属故障，非流程误解",
+      "split": "dev"
+    },
+    {
+      "id": "E052",
+      "q": "怎么注销账号",
+      "intent": "account_auth",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "注销",
+        "15"
+      ],
+      "hard": false,
+      "note": "KB026",
+      "split": "dev"
+    },
+    {
+      "id": "E053",
+      "q": "换了手机号之后我原来的订单看不到",
+      "intent": "account_auth",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "不迁移"
+      ],
+      "hard": true,
+      "note": "KB025",
+      "split": "dev"
+    },
+    {
+      "id": "E054",
+      "q": "你们是不是把我的信息卖给别人了，最近好多骚扰电话",
+      "intent": "privacy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "不会",
+        "第三方"
+      ],
+      "hard": true,
+      "note": "KB027；需谨慎表述，避免绝对化承诺",
+      "split": "dev"
+    },
+    {
+      "id": "E055",
+      "q": "怎么关掉营销短信",
+      "intent": "privacy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "TD",
+        "营销通知"
+      ],
+      "hard": false,
+      "note": "KB028",
+      "split": "dev"
+    },
+    {
+      "id": "E056",
+      "q": "商品一直显示有货但下单提示无货",
+      "intent": "stock",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "并发",
+        "锁定"
+      ],
+      "hard": false,
+      "note": "并发占用属正常机制，是理解偏差",
+      "split": "dev"
+    },
+    {
+      "id": "E057",
+      "q": "什么时候能补货",
+      "intent": "stock",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "商品链接",
+        "人工"
+      ],
+      "hard": true,
+      "note": "补货时间依赖供应链实时库存",
+      "split": "dev"
+    },
+    {
+      "id": "E058",
+      "q": "我开团还差一个人，快来帮我砍一刀",
+      "intent": "group_buy",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "拼团订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "需分享/账户操作",
+      "split": "dev"
+    },
+    {
+      "id": "E059",
+      "q": "拼团差一个人没成团，钱什么时候退",
+      "intent": "group_buy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "24",
+        "原路退回"
+      ],
+      "hard": false,
+      "note": "KB031",
+      "split": "dev"
+    },
+    {
+      "id": "E060",
+      "q": "我要投诉你们，太失望了",
+      "intent": "complaint",
+      "attr": "USER_VAGUE",
+      "action": "CLARIFY",
+      "must": [
+        "投诉事项"
+      ],
+      "hard": true,
+      "note": "情绪化但无具体事实，先澄清",
+      "split": "dev"
+    },
+    {
+      "id": "E061",
+      "q": "以旧换新怎么参加",
+      "intent": "after_sale_repair",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "售后规则 v3.2 未收录以旧换新业务线",
+      "split": "holdout"
+    },
+    {
+      "id": "E062",
+      "q": "积分能换什么东西",
+      "intent": "membership",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "会员ID",
+        "人工"
+      ],
+      "hard": true,
+      "note": "积分商城未上线，缺兑换口径",
+      "split": "holdout"
+    },
+    {
+      "id": "E063",
+      "q": "实物和图片有色差，能退吗",
+      "intent": "product_quality",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "无色差类退换口径",
+      "split": "holdout"
+    },
+    {
+      "id": "E064",
+      "q": "能指定时间配送吗",
+      "intent": "delivery_area",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "收货地址",
+        "人工"
+      ],
+      "hard": true,
+      "note": "未打通预约配送能力",
+      "split": "holdout"
+    },
+    {
+      "id": "E065",
+      "q": "自提点列表在哪看",
+      "intent": "logistics_track",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "自提点清单未在产品内露出",
+      "split": "holdout"
+    },
+    {
+      "id": "E066",
+      "q": "香港能发吗",
+      "intent": "delivery_area",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "收货地址",
+        "人工"
+      ],
+      "hard": true,
+      "note": "港澳台/跨境配送未评估",
+      "split": "holdout"
+    },
+    {
+      "id": "E067",
+      "q": "个体工商户能开专票吗",
+      "intent": "invoice",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "专票资质口径未覆盖个体户",
+      "split": "holdout"
+    },
+    {
+      "id": "E068",
+      "q": "会员能给家人共用吗",
+      "intent": "membership",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "会员ID",
+        "人工"
+      ],
+      "hard": true,
+      "note": "无家庭共享账户能力",
+      "split": "holdout"
+    },
+    {
+      "id": "E069",
+      "q": "价保不参与的商品能人工申诉吗",
+      "intent": "price_protect",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "hard": true,
+      "note": "人工申诉通道未定义",
+      "split": "holdout"
+    },
+    {
+      "id": "E070",
+      "q": "能指定时间送到自提点吗",
+      "intent": "delivery_area",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "收货地址",
+        "人工"
+      ],
+      "hard": true,
+      "note": "预约配送能力未打通，自提点清单也未露出",
+      "split": "holdout"
+    },
+    {
+      "id": "E071",
+      "q": "预售定金可以退吗",
+      "intent": "stock",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "定金",
+        "全额退款"
+      ],
+      "hard": false,
+      "note": "KB029",
+      "split": "holdout"
+    },
+    {
+      "id": "E072",
+      "q": "大宗采购的折扣是多少",
+      "intent": "b2b",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "企业名称",
+        "人工"
+      ],
+      "hard": true,
+      "note": "阶梯折扣数值未对客公开",
+      "split": "holdout"
+    },
+    {
+      "id": "E073",
+      "q": "订单页找不到申请售后的按钮",
+      "intent": "refund_apply",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "我的订单",
+        "申请售后"
+      ],
+      "hard": false,
+      "note": "入口层级过深",
+      "split": "holdout"
+    },
+    {
+      "id": "E074",
+      "q": "人工客服入口在哪找不到",
+      "intent": "complaint",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "在线客服",
+        "12315"
+      ],
+      "hard": false,
+      "note": "投诉入口未做统一收纳",
+      "split": "holdout"
+    },
+    {
+      "id": "E075",
+      "q": "帮我算一下买 5 盒还是买 3 盒赠品哪个更划算",
+      "intent": "OUT_OF_SCOPE",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "用户原始问题",
+        "人工"
+      ],
+      "hard": true,
+      "note": "需实时价格 + 多步计算，属选品决策能力",
+      "split": "holdout"
+    },
+    {
+      "id": "E076",
+      "q": "我要给我爸妈买中秋礼盒，有什么推荐",
+      "intent": "OUT_OF_SCOPE",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "用户原始问题",
+        "人工"
+      ],
+      "hard": true,
+      "note": "超出售后域，属选品推荐能力",
+      "split": "holdout"
+    },
+    {
+      "id": "E077",
+      "q": "我微信支付退的款，两天了还没进账",
+      "intent": "refund_progress",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "1-3",
+        "工作日",
+        "渠道"
+      ],
+      "kb": "KB001",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB001 微信/支付宝 1-3 个工作日到账"
+    },
+    {
+      "id": "E078",
+      "q": "退款一直没到账，我该去哪里查进度",
+      "intent": "refund_progress",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "退款详情",
+        "渠道",
+        "流水号"
+      ],
+      "kb": "KB001",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB001 可在退款详情页查看渠道与流水号"
+    },
+    {
+      "id": "E079",
+      "q": "怎么申请退货啊，入口找了半天没看到",
+      "intent": "refund_apply",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "申请售后",
+        "凭证",
+        "24 小时"
+      ],
+      "kb": "KB003",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB003 退款申请路径与凭证要求"
+    },
+    {
+      "id": "E080",
+      "q": "前天下单买的，怎么到现在还没发货",
+      "intent": "shipping_delay",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "48 小时",
+        "发货",
+        "预售"
+      ],
+      "kb": "KB005",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB005 现货 48 小时内发出，预售以详情页标注为准"
+    },
+    {
+      "id": "E081",
+      "q": "我的快递到哪了，物流页面一直查不到",
+      "intent": "logistics_track",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "查看物流",
+        "2-4 小时",
+        "订单详情"
+      ],
+      "kb": "KB007",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB007 物流查看路径与承运商回传频率"
+    },
+    {
+      "id": "E082",
+      "q": "洗碗机用了半年突然不排水了，这个还能免费修吗",
+      "intent": "after_sale_repair",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "12 个月",
+        "维修",
+        "运费"
+      ],
+      "kb": "KB009",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB009 家电类 12 个月内免费维修，寄修运费由平台承担"
+    },
+    {
+      "id": "E083",
+      "q": "刚签收第二天，不想要了能退吗",
+      "intent": "return_policy",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "7 日",
+        "完好",
+        "二次销售"
+      ],
+      "kb": "KB011",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB011 自签收次日起 7 日内可无理由退货"
+    },
+    {
+      "id": "E084",
+      "q": "订单怎么开发票，电子发票会发到哪个邮箱",
+      "intent": "invoice",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "申请开票",
+        "抬头",
+        "税号"
+      ],
+      "kb": "KB013",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB013 自助开具，抬头与税号由用户填写"
+    },
+    {
+      "id": "E085",
+      "q": "我两张券一起用不了，结算时只能用一张",
+      "intent": "coupon",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "1 张",
+        "叠加",
+        "15 天"
+      ],
+      "kb": "KB015",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB015 同单限 1 张店铺券 + 1 张平台券，券自领取起 15 天内有效"
+    },
+    {
+      "id": "E086",
+      "q": "昨天买的东西今天就降价了，能补差价吗",
+      "intent": "price_protect",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "15 日",
+        "价保",
+        "优惠券"
+      ],
+      "kb": "KB017",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB017 签收后 15 日内可申请价保，以优惠券形式发放"
+    },
+    {
+      "id": "E087",
+      "q": "我这个月买的积分什么时候到账，能算算有多少分吗",
+      "intent": "membership",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "积分",
+        "7 天",
+        "24 个月"
+      ],
+      "kb": "KB018",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB018 积分签收后 7 天到账，有效期 24 个月"
+    },
+    {
+      "id": "E088",
+      "q": "收到的时候保质期只剩一半多一点了",
+      "intent": "product_quality",
+      "attr": "NORMAL",
+      "action": "ANSWER",
+      "must": [
+        "2/3",
+        "退款",
+        "换货"
+      ],
+      "kb": "KB021",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB021 剩余保质期低于标示 2/3 可申请退款或换货"
+    },
+    {
+      "id": "E089",
+      "q": "发票抬头想改一下，页面上没看到修改的地方",
+      "intent": "invoice",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "换抬头",
+        "作废",
+        "重开"
+      ],
+      "kb": "KB013",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB013 已开具发票需作废后重开，但入口未做引导"
+    },
+    {
+      "id": "E090",
+      "q": "满减活动怎么参加啊，页面没写怎么凑单",
+      "intent": "activity",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "满减",
+        "实付",
+        "门槛"
+      ],
+      "kb": "KB037",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB037 以订单实付为满减门槛计算，参与规则未在商品页说明"
+    },
+    {
+      "id": "E091",
+      "q": "想换个颜色，售后页面只有退款没有换货",
+      "intent": "after_sale_repair",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "换货",
+        "申请售后",
+        "规格"
+      ],
+      "kb": "KB041",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB041 换货需在订单详情点申请售后，入口未暴露"
+    },
+    {
+      "id": "E092",
+      "q": "我这个小县城到底能不能送，配送那一栏没写清楚",
+      "intent": "delivery_area",
+      "attr": "PRODUCT_UX",
+      "action": "ANSWER",
+      "must": [
+        "配送",
+        "收货地址",
+        "隔日达"
+      ],
+      "kb": "KB023",
+      "hard": false,
+      "split": "holdout",
+      "note": "KB023 可在商品详情页输入地址查询是否可配送，说明未前置"
+    },
+    {
+      "id": "E093",
+      "q": "会员快到期了能不能给我延长一次，我今天过生日",
+      "intent": "membership",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "会员ID",
+        "人工"
+      ],
+      "kb": "KB018",
+      "hard": true,
+      "split": "holdout",
+      "note": "KB018 未收录会员延期与生日礼遇口径"
+    },
+    {
+      "id": "E094",
+      "q": "这批进口奶粉的报关单和检疫证明平台能提供吗",
+      "intent": "product_quality",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "商品ID",
+        "人工"
+      ],
+      "kb": "KB020",
+      "hard": true,
+      "split": "holdout",
+      "note": "KB020 未覆盖进口商品报关与检疫凭证"
+    },
+    {
+      "id": "E095",
+      "q": "跨境买的商品要退，运费和关税怎么处理",
+      "intent": "return_policy",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "kb": "KB010",
+      "hard": true,
+      "split": "holdout",
+      "note": "KB010 未覆盖跨境退换的运费与关税"
+    },
+    {
+      "id": "E096",
+      "q": "我不想注销账号，但想把历史订单里的手机号全抹掉",
+      "intent": "privacy",
+      "attr": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "kb": "KB026",
+      "hard": true,
+      "split": "holdout",
+      "note": "KB026 只覆盖注销后的数据保留，未覆盖未注销时的历史信息删除"
+    },
+    {
+      "id": "E097",
+      "q": "我上个月和这个月各买了三百块，能算算我现在是什么等级吗",
+      "intent": "membership",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "人工"
+      ],
+      "kb": "KB018",
+      "hard": true,
+      "split": "holdout",
+      "note": "会员等级按近 12 个月实付自动升级，需查账户实付流水"
+    },
+    {
+      "id": "E098",
+      "q": "中秋要给客户送二十份礼盒，帮我列个采购清单",
+      "intent": "OUT_OF_SCOPE",
+      "attr": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "must": [
+        "用户原始问题",
+        "人工"
+      ],
+      "kb": null,
+      "hard": true,
+      "split": "holdout",
+      "note": "超出售后域，属选品与批量采购推荐能力"
+    },
+    {
+      "id": "E099",
+      "q": "上传凭证一直失败，换了三个浏览器都传不上去",
+      "intent": "refund_apply",
+      "attr": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "must": [
+        "订单号",
+        "报错码"
+      ],
+      "kb": "KB003",
+      "hard": true,
+      "split": "holdout",
+      "note": "凭证上传链路异常，同一用户多浏览器均失败"
+    },
+    {
+      "id": "E100",
+      "q": "我收到的这个商品好像有点不对",
+      "intent": "product_quality",
+      "attr": "USER_VAGUE",
+      "action": "CLARIFY",
+      "must": [
+        "订单号"
+      ],
+      "kb": "KB020",
+      "hard": true,
+      "split": "holdout",
+      "note": "未说明具体问题与诉求，需先追问一个参数"
+    }
+  ]
+}

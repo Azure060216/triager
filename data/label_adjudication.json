@@ -1,0 +1,138 @@
+{
+  "_说明": "双模型独立标注的分歧仲裁记录。标注 A = deepseek-flash，标注 B = deepseek-v4-pro；两者在 40 条并入条目中有 18 条不一致，逐条由本人按项目既定口径（见 scripts/label_real_items.py 的 system prompt 与 README §3.1）拍板，并写下理由。机器可读。",
+  "_口径": [
+    "只沿两位标注者产生分歧的那条轴做决定，分歧之外的字段沿用原标注。",
+    "动作由归因经策略矩阵推出：NORMAL/PRODUCT_UX→ANSWER，USER_VAGUE→CLARIFY，其余→ESCALATE。",
+    "三���纪律：①没有订单号 ≠ USER_VAGUE（诉求清楚就不是）；②知识库条款能覆盖 → NORMAL/ANSWER；③知识库确实没有该口径 → KNOWLEDGE_GAP。",
+    "must：ANSWER 必须是条款原文词；ESCALATE/CLARIFY 必须是工单字段词。"
+  ],
+  "decisions": [
+    {
+      "id": "RC-002",
+      "take": "B",
+      "intent": "complaint", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["人工", "订单号", "投诉事项"],
+      "reason": "主张的是平台客服虚假答复导致国补+平台券未能叠加、诉求平台补偿差价。KB017/KB038 的价保口径只覆盖「商品直接降价」与「活动后 7 天最低价」，不覆盖「客服答复错误导致优惠未叠加」，因此不属于 price_protect 意图；归因为知识库无该口径。"
+    },
+    {
+      "id": "RC-004",
+      "take": "B",
+      "intent": "refund_apply", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "退款已申请并寄回、厂家以「未检测到问题」驳回，用户诉求是重新拿到退款（申请退款被驳回后的申诉），不是查询退款当前到哪一步，故归 refund_apply 而非 refund_progress。"
+    },
+    {
+      "id": "RC-006",
+      "take": "B",
+      "intent": "after_sale_repair", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["人工", "订单号", "投诉事项"],
+      "reason": "原文虽叙述冗长，但明确涉及第三方延保质保覆盖「电池掉电过快/屏幕损坏」并可联系维修更换配件，诉求不模糊（不是 USER_VAGUE）；而 KB009 只覆盖家电类 12 个月免费维修，二手手机+第三方延保不在知识库范围，故 KNOWLEDGE_GAP。"
+    },
+    {
+      "id": "RC-008",
+      "take": "B",
+      "intent": "after_sale_repair", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["订单号", "人工", "商品ID"],
+      "reason": "屏幕黑点被判漏液、已开售后工单并进入质保赔偿协商，主诉走的是售后维修/换新路径，不是泛泛的「质量好不好」，故归 after_sale_repair。二手平台验货质保赔付知识库确无条款。"
+    },
+    {
+      "id": "RC-012",
+      "take": "A",
+      "intent": "activity", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["人工", "用户原始问题", "订单号"],
+      "reason": "「家人不会用」导致助力未完成、按 KB032 规则资格作废是规则本身的结果；原文不足以断定是系统误判，且知识库无「下单后被判违规」的申诉/补发口径，故归 KNOWLEDGE_GAP 而非 ENGINEERING_BUG。"
+    },
+    {
+      "id": "RC-015",
+      "take": "B",
+      "intent": "refund_apply", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "未成年误触扣款、诉求是「一直不退款」即退款诉求本身未被受理，不是查询某笔退款走到了哪一步。"
+    },
+    {
+      "id": "RC-017",
+      "take": "B",
+      "intent": "product_quality", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工", "商品ID"],
+      "reason": "屏幕双击故障是商品质量问题的表现、诉求是退货而非维修，故 intent 取 product_quality；质量认定需商家检测与交易系统权限，维持 MODEL_BOUNDARY。"
+    },
+    {
+      "id": "RC-018",
+      "take": "A",
+      "intent": "return_policy", "attr": "NORMAL", "action": "ANSWER",
+      "must": ["7 日", "无理由", "申请售后"],
+      "hard": false,
+      "reason": "诉求是退货退款，争议点是「无吊牌是否影响二次销售」——KB011（七天无理由需商品完好、配件齐全、不影响二次销售）与 KB003（申请售后路径）有明确口径，属可答；同时原文没有任何维修诉求，after_sale_repair 不成立。这条是本批里唯一被裁为 ANSWER 的。"
+    },
+    {
+      "id": "RC-020",
+      "take": "A",
+      "intent": "wrong_item", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "M 码发成 L 码是典型错发（KB022），主诉即错发；但售后被平台关闭、货已寄出还要向商家付款，需调取订单售后状态才能定性，属 MODEL_BOUNDARY。"
+    },
+    {
+      "id": "RC-021",
+      "take": "A",
+      "intent": "account_auth", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["人工", "用户原始问题"],
+      "reason": "主诉是账号被封与安准分被判罚，属账号侧问题（account_auth），原文并未出现「投诉/举报」这类诉求词，故不取 complaint。"
+    },
+    {
+      "id": "RC-023",
+      "take": "A",
+      "intent": "activity", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["人工", "订单号", "用户原始问题"],
+      "reason": "「下单返 100 积分」是活动奖励，知识库没有这条活动的规则与补发口径（KB032 只覆盖邀请助力失败不发放奖励），属知识缺口而非「要查实时状态」。"
+    },
+    {
+      "id": "RC-026",
+      "take": "B",
+      "intent": "refund_progress", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "退款被平台驳回（判定用户责任），争议在「是否影响二次销售」的举证与平台是否核验充分，需要调取售后记录复核，不是口径缺失，故 MODEL_BOUNDARY。"
+    },
+    {
+      "id": "RC-030",
+      "take": "B",
+      "intent": "product_quality", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "标注鹅绒实为鸭绒是材质与描述不符，KB022 只覆盖错发/少件/漏件，不覆盖材质不符，故归 product_quality；且售后已过期需人工介入。"
+    },
+    {
+      "id": "RC-031",
+      "take": "B",
+      "intent": "account_auth", "attr": "ENGINEERING_BUG", "action": "ESCALATE",
+      "must": ["人工", "订单号", "状态"],
+      "reason": "「买药下不了单、客服反复反馈无果」是可复现的下单链路故障，不是知识库缺条款（KB030 恰恰覆盖下单失败的常见原因），故归 ENGINEERING_BUG。"
+    },
+    {
+      "id": "RC-033",
+      "take": "B",
+      "intent": "refund_apply", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "未发货时申请退款、被商家强行发货还要求扣运费，用户诉求是全额退款；强行发货与运费争议需要交易系统权限处理。"
+    },
+    {
+      "id": "RC-034",
+      "take": "B",
+      "intent": "product_quality", "attr": "KNOWLEDGE_GAP", "action": "ESCALATE",
+      "must": ["订单号", "人工"],
+      "reason": "洗涤后局部褪色是商品质量缺陷（商家也承认面料摩擦会磨白），不是维修诉求；超七���与无吊牌的争议知识库无对应处置口径。"
+    },
+    {
+      "id": "RC-036",
+      "take": "B",
+      "intent": "account_auth", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["人工", "支付流水号", "手机号"],
+      "reason": "第三方（某视频平台）的连续自动扣费，需要查支付流水并转对应平台客服；KB019 只覆盖本平台会员自动续费，故属账户级/跨平台处理而非知识缺口。"
+    },
+    {
+      "id": "RC-040",
+      "take": "B",
+      "intent": "membership", "attr": "MODEL_BOUNDARY", "action": "ESCALATE",
+      "must": ["人工", "支付流水号", "会员ID"],
+      "reason": "诉求明确是「协助把这个会员进行回收」，主诉落在会员账户本身；支付方式误绑与扣费拦截需账户级核查。"
+    }
+  ]
+}

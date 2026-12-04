@@ -1,0 +1,122 @@
+[
+  {
+    "label": "黑猫 robots",
+    "ok": false,
+    "status": 404,
+    "len": 1825,
+    "ctype": "text/html; charset=UTF-8",
+    "json": false,
+    "snippet": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <meta h",
+    "url_final": "https://tousu.sina.com.cn/robots.txt"
+  },
+  {
+    "label": "黑猫 分类列表页",
+    "ok": false,
+    "status": 200,
+    "len": 0,
+    "ctype": "text/html; charset=UTF-8",
+    "json": false,
+    "snippet": "",
+    "url_final": "https://tousu.sina.com.cn/complaint/index?keywords=%E5%AE%A0%E7%89%A9"
+  },
+  {
+    "label": "黑猫 搜索API",
+    "ok": false,
+    "status": 200,
+    "len": 124,
+    "ctype": "application/json; charset=UTF-8",
+    "json": true,
+    "snippet": "JSON keys=['result']",
+    "url_final": "https://tousu.sina.com.cn/api/index/s?keywords=%E5%AE%A0%E7%89%A9&page_size=10&page=1"
+  },
+  {
+    "label": "黑猫 投诉公示API",
+    "ok": false,
+    "status": 404,
+    "len": 123,
+    "ctype": "application/json; charset=UTF-8",
+    "json": true,
+    "snippet": "JSON keys=['result']",
+    "url_final": "https://tousu.sina.com.cn/api/complaint/list?page_size=10&page=1"
+  },
+  {
+    "label": "12315 公示 SPA",
+    "ok": true,
+    "status": 200,
+    "len": 3419,
+    "ctype": "text/html",
+    "json": false,
+    "snippet": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"><meta name=\"renderer\" content=\"webkit\"><meta name=\"viewport\" content=",
+    "url_final": "https://tsgs.12315.cn/"
+  },
+  {
+    "label": "12315 公示 数据API",
+    "ok": false,
+    "status": 404,
+    "len": 620,
+    "ctype": "text/html",
+    "json": false,
+    "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx/1.24.0</center>\r <div style=\"display:none\"> <a href=\"/btatw23_",
+    "url_final": "https://tsgs.12315.cn/api/gsxx/queryList?page=1&size=10"
+  },
+  {
+    "label": "消费保 首页",
+    "ok": true,
+    "status": 200,
+    "len": 636,
+    "ctype": "text/html; charset=utf-8",
+    "json": false,
+    "snippet": "\t\t    <html> \t\t    <head><meta name=\"robots\" content=\"noindex,noarchive\"></head> \t\t    <body> \t\t        \t\t\t    <script> \t           \t\t(function(_0x1){ \t               \t\tvar _0x2 = ",
+    "url_final": "https://315.100ec.cn/"
+  },
+  {
+    "label": "消费保 投诉列表",
+    "ok": true,
+    "status": 200,
+    "len": 636,
+    "ctype": "text/html; charset=utf-8",
+    "json": false,
+    "snippet": "\t\t    <html> \t\t    <head><meta name=\"robots\" content=\"noindex,noarchive\"></head> \t\t    <body> \t\t        \t\t\t    <script> \t           \t\t(function(_0x1){ \t               \t\tvar _0x2 = ",
+    "url_final": "https://315.100ec.cn/tousu/"
+  },
+  {
+    "label": "中国消协",
+    "ok": true,
+    "status": 200,
+    "len": 125355,
+    "ctype": "text/html",
+    "json": false,
+    "snippet": "<!DOCTYPE html>\r <html lang=\"en\">\r <!-- ä¸ºä½ æå¡æ ç® -->\r <!-- é¦é¡µ-éè¦æ°é» -->\r <!-- é¦é¡µ-èµè®¯éé -->\r <!-- é¦é¡µ-å£°æå¬å -->\r \r <!-- æ¯è¾å®éª-è§£è¯»",
+    "url_final": "https://www.cca.org.cn/"
+  },
+  {
+    "label": "国家市场监管总局",
+    "ok": true,
+    "status": 200,
+    "len": 84872,
+    "ctype": "text/html; charset=utf-8",
+    "json": false,
+    "snippet": "<!DOCTYPE html> <html> <head>     <meta name=\"renderer\" content=\"webkit\">     <meta charset=\"utf-8\">     <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge,chrome=1\">     <meta ht",
+    "url_final": "https://www.samr.gov.cn/"
+  },
+  {
+    "label": "应用宝 应用页",
+    "ok": true,
+    "status": 200,
+    "len": 270974,
+    "ctype": "text/html; charset=utf-8",
+    "json": false,
+    "snippet": "<!DOCTYPE html><html lang=\"zh\"><head><script id=\"initial\" data-next-head=\"\">             if (false) {               document.documentElement.classList && document.documentElement.c",
+    "url_final": "https://sj.qq.com/appdetail/com.tencent.mm"
+  },
+  {
+    "label": "某品牌应用市场",
+    "ok": true,
+    "status": 200,
+    "len": 3070,
+    "ctype": "text/html",
+    "json": false,
+    "snippet": "<!DOCTYPE html> <html>   <head>     <meta charset=\"utf-8\">     <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">     <meta http-equiv=\"Content-Security-Policy\" co",
+    "url_final": "https://appgallery.huawei.com/"
+  }
+]

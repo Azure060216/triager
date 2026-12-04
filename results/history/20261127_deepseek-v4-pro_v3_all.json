@@ -1,0 +1,1584 @@
+{
+  "meta": {
+    "model": "deepseek-v4-pro",
+    "base_url": "https://api.deepseek.com/v1",
+    "prompt_version": "v3",
+    "split": "all",
+    "dataset": "synthetic",
+    "thinking": "disabled",
+    "reasoning_effort": null,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "temperature_effective": true,
+    "max_tokens": 900,
+    "started_at": "2026-11-27T07:58:20.065393+00:00",
+    "finished_at": "2026-11-27T07:59:11.096485+00:00",
+    "duration_s": 51.03,
+    "n_total": 76,
+    "n_ok": 76,
+    "n_fail": 0,
+    "failed_ids": [],
+    "latency_ms": {
+      "p50": 2587,
+      "p95": 3424,
+      "mean": 2622.4
+    },
+    "usage": {
+      "prompt_tokens": 71289,
+      "completion_tokens": 7932,
+      "total_tokens": 79221
+    },
+    "cost_usd_offpeak_estimate": 0.0628,
+    "price_per_1m_snapshot_2026_11": {
+      "in": 0.66,
+      "out": 1.98
+    },
+    "runner": "scripts/run_deepseek.py",
+    "note": "思考模式下 temperature/top_p 不生效（官方文档明示：设置不报错但无效）"
+  },
+  "rows": [
+    {
+      "id": "E001",
+      "query": "退款到账一般要几天啊",
+      "split": "dev",
+      "latency_ms": 1780,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 97,
+        "total_tokens": 1058
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "退款审核通过后按原支付渠道退回：微信/支付宝 1-3 个工作日，银行卡 3-7 个工作日。",
+      "reason": "知识库 KB001 明确覆盖退款到账时长",
+      "need_info": []
+    },
+    {
+      "id": "E002",
+      "query": "退款一直显示处理中，都过了四天了还没到账",
+      "split": "dev",
+      "latency_ms": 2510,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 982,
+        "completion_tokens": 91,
+        "total_tokens": 1073
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.92,
+      "answer": "已为您转接人工客服查询退款进度，请稍候。",
+      "reason": "查询具体退款进度需调用账户实时数据，模型无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "E003",
+      "query": "我的退款被驳回了，为什么",
+      "split": "dev",
+      "latency_ms": 2822,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 984,
+        "completion_tokens": 144,
+        "total_tokens": 1128
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_rejected",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "退款被驳回常见原因：① 超出售后时效（生鲜类签收后 24 小时内、非生鲜类签收后 7 天内）；② 已使用且影响二次销售；③ 优惠券抵扣部分未退回；④ 订单处于待发货状态需先取消订单。可在退款详情页看到驳回说明与对应条款编号。",
+      "reason": "知识库 KB002 明确覆盖退款驳回原因",
+      "need_info": []
+    },
+    {
+      "id": "E004",
+      "query": "帮我查一下订单 20260812003871 的退款到哪了",
+      "split": "dev",
+      "latency_ms": 2118,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 988,
+        "completion_tokens": 105,
+        "total_tokens": 1093
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.93,
+      "answer": "已为您转接人工客服查询该订单的退款进度，请稍候。",
+      "reason": "查订单退款进度需调用账户/交易实时数据，模型无权限",
+      "need_info": [
+        "订单号",
+        "退款单号",
+        "发起时间"
+      ]
+    },
+    {
+      "id": "E005",
+      "query": "我要退款",
+      "split": "dev",
+      "latency_ms": 2334,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 995,
+        "completion_tokens": 90,
+        "total_tokens": 1085
+      },
+      "reasoning_chars": 0,
+      "intent": "refund",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.9,
+      "answer": "请提供订单号，以便为您查询退款资格。",
+      "reason": "用户仅表达退款意向，缺少订单号等必要参数，无法定位具体订单。",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "E006",
+      "query": "怎么申请退款啊，我找不到入口",
+      "split": "dev",
+      "latency_ms": 2518,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 983,
+        "completion_tokens": 138,
+        "total_tokens": 1121
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_apply",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "申请退款路径：小程序「我的-我的订单」→ 选择订单 →「申请售后」→ 选择「退款/退货」→ 填写原因并上传凭证。满足七天无理由的订单，无需说明理由；生鲜类商品需在签收后 24 小时内申请，逾期需上传质量问题凭证。",
+      "reason": "知识库 KB003 明确覆盖退款申请入口与条件",
+      "need_info": []
+    },
+    {
+      "id": "E007",
+      "query": "用了优惠券买的，退款能退多少",
+      "split": "dev",
+      "latency_ms": 2386,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 980,
+        "completion_tokens": 105,
+        "total_tokens": 1085
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_amount",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "退款按实付金额退回：实付 = 商品金额 - 优惠抵扣 + 运费。优惠券抵扣部分原路退回，赠品不折现。详见 KB004。",
+      "reason": "知识库 KB004 明确覆盖退款金额计算口径",
+      "need_info": []
+    },
+    {
+      "id": "E008",
+      "query": "买一送一送的赠品要一起退吗",
+      "split": "dev",
+      "latency_ms": 2738,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 885,
+        "completion_tokens": 100,
+        "total_tokens": 985
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "买一送一的赠品不单独计价，退货时需将赠品一并退回，否则可能影响退款。",
+      "reason": "知识库 KB004 明确赠品不单独计价、不折现，退货需一并退回",
+      "need_info": []
+    },
+    {
+      "id": "E009",
+      "query": "帮我把订单取消了，还没发货",
+      "split": "dev",
+      "latency_ms": 2288,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 928,
+        "completion_tokens": 89,
+        "total_tokens": 1017
+      },
+      "reasoning_chars": 0,
+      "intent": "cancel_order",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.95,
+      "answer": "已为您转接人工客服处理取消订单，请稍候。",
+      "reason": "取消订单需调用账户/交易实时数据，模型无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "E010",
+      "query": "下单三天了还没发货",
+      "split": "dev",
+      "latency_ms": 2386,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 98,
+        "total_tokens": 1059
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_delay",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "现货商品支付成功后48小时内发出，预售商品以详情页标注为准。若超时未发，可联系客服核实。",
+      "reason": "知识库KB005明确覆盖发货时效，用户问题属于规则内咨询",
+      "need_info": []
+    },
+    {
+      "id": "E011",
+      "query": "说是现货结果四天才发，是不是要赔钱",
+      "split": "dev",
+      "latency_ms": 2373,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 964,
+        "completion_tokens": 117,
+        "total_tokens": 1081
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_delay_compensation",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "现货商品超过48小时未发货，订单自动发放5元无门槛优惠券；超过72小时未发货，可申请全额退款并额外获得10元券。赔付以券形式发放，不折现金。",
+      "reason": "知识库KB006明确覆盖超时未发货的赔付规则",
+      "need_info": []
+    },
+    {
+      "id": "E012",
+      "query": "预售商品什么时候发货",
+      "split": "dev",
+      "latency_ms": 2055,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 95,
+        "total_tokens": 1025
+      },
+      "reasoning_chars": 0,
+      "intent": "preorder_shipping",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "预售商品发货时间以商品详情页标注为准，若延迟超7天可无理由取消订单并全额退款（KB029）。",
+      "reason": "知识库KB029明确覆盖预售商品发货时间规则",
+      "need_info": []
+    },
+    {
+      "id": "E013",
+      "query": "我的快递到哪了",
+      "split": "dev",
+      "latency_ms": 2039,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 959,
+        "completion_tokens": 87,
+        "total_tokens": 1046
+      },
+      "reasoning_chars": 0,
+      "intent": "logistics_track",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询物流信息，请稍候。",
+      "reason": "查询物流需要实时数据，模型无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "E014",
+      "query": "物流两天没更新了，是不是丢件了",
+      "split": "dev",
+      "latency_ms": 2350,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 967,
+        "completion_tokens": 105,
+        "total_tokens": 1072
+      },
+      "reasoning_chars": 0,
+      "intent": "logistics_track",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "物流轨迹连续 48 小时无更新，按规则由承运商扫描丢件处理，平台先行全额退款并重新下单或补发，无需您自行联系承运商。",
+      "reason": "知识库 KB008 明确覆盖物流停滞处理规则",
+      "need_info": []
+    },
+    {
+      "id": "E015",
+      "query": "显示签收了但是我根本没收到东西",
+      "split": "dev",
+      "latency_ms": 1855,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 100,
+        "total_tokens": 1085
+      },
+      "reasoning_chars": 0,
+      "intent": "logistics_track",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.86,
+      "answer": "物流显示已签收但本人未收到，可在 48 小时内提交「未收到货」申诉，平台按丢件处理并先行全额退款。",
+      "reason": "知识库 KB008 明确覆盖签收异常处理",
+      "need_info": []
+    },
+    {
+      "id": "E016",
+      "query": "能不能帮我把收货地址改成公司",
+      "split": "dev",
+      "latency_ms": 2522,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 928,
+        "completion_tokens": 96,
+        "total_tokens": 1024
+      },
+      "reasoning_chars": 0,
+      "intent": "address_modify",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.92,
+      "answer": "已为您转接人工客服处理修改收货地址，请稍候。",
+      "reason": "修改收货地址需调用账户/订单实时数据，模型无权限",
+      "need_info": [
+        "订单号",
+        "新地址"
+      ]
+    },
+    {
+      "id": "E017",
+      "query": "我买的电饭煲用了两个月坏了，能免费修吗",
+      "split": "dev",
+      "latency_ms": 2390,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 97,
+        "total_tokens": 1059
+      },
+      "reasoning_chars": 0,
+      "intent": "repair_service",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "可以。家电类商品自签收起12个月内提供免费维修，您的电饭煲使用两个月在保修期内，可申请免费维修。",
+      "reason": "知识库KB009明确覆盖家电类商品12个月内免费维修",
+      "need_info": []
+    },
+    {
+      "id": "E018",
+      "query": "小风扇三个月不到就坏了",
+      "split": "dev",
+      "latency_ms": 2686,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 955,
+        "completion_tokens": 111,
+        "total_tokens": 1066
+      },
+      "reasoning_chars": 0,
+      "intent": "product_repair",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "小家电自签收起 6 个月内可换新，您的小风扇在保修期内，可联系平台认证服务商处理，寄修运费由平台承担。",
+      "reason": "知识库 KB009 明确小家电 6 个月换新，用户问题符合该条款",
+      "need_info": []
+    },
+    {
+      "id": "E019",
+      "query": "我不想退了直接换货行不行",
+      "split": "dev",
+      "latency_ms": 2674,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 106,
+        "total_tokens": 1075
+      },
+      "reasoning_chars": 0,
+      "intent": "exchange_request",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "可以，未发货或符合换货条件的订单可在订单详情点击「申请售后」选择「换货」，上传问题照片并说明期望规格或颜色，平台48小时内给出结论。",
+      "reason": "知识库 KB041 明确覆盖换货申请条件与流程",
+      "need_info": []
+    },
+    {
+      "id": "E020",
+      "query": "退货运费谁出啊",
+      "split": "dev",
+      "latency_ms": 2101,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 106,
+        "total_tokens": 1074
+      },
+      "reasoning_chars": 0,
+      "intent": "return_shipping_fee",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "七天无理由退货的运费由用户承担；质量问题、错发少发、平台原因导致的退换货，运费由平台承担并按 12 元/单预付。",
+      "reason": "知识库 KB010 明确覆盖退货运费承担规则",
+      "need_info": []
+    },
+    {
+      "id": "E021",
+      "query": "七天无理由我还拆封了还能退吗",
+      "split": "dev",
+      "latency_ms": 2871,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 974,
+        "completion_tokens": 122,
+        "total_tokens": 1096
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "拆封后是否可退取决于商品类型：定制类、拆封的贴身用品、鲜奶等短保商品不支持无理由退货；其他商品拆封后若保持完好、配件齐全、不影响二次销售，仍可七天无理由退货。",
+      "reason": "知识库 KB011 明确七天无理由适用范围及拆封限制",
+      "need_info": []
+    },
+    {
+      "id": "E022",
+      "query": "鲜奶买回来第二天就过期了",
+      "split": "dev",
+      "latency_ms": 3034,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 117,
+        "total_tokens": 1053
+      },
+      "reasoning_chars": 0,
+      "intent": "food_safety",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "根据KB039，疑似食品安全问题（如过期仍在售）可先行赔付。请提供整体照片、包装标签照片及生产日期批次，平台将按实付金额2倍发放无门槛券。",
+      "reason": "用户描述鲜奶第二天过期，属于疑似食品安全问题，知识库KB039明确覆盖。",
+      "need_info": []
+    },
+    {
+      "id": "E023",
+      "query": "运费险用过了还能上门取件吗",
+      "split": "dev",
+      "latency_ms": 3594,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 970,
+        "completion_tokens": 123,
+        "total_tokens": 1093
+      },
+      "reasoning_chars": 0,
+      "intent": "return_shipping",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "运费险每单限用1次，已使用过则无法再次抵扣上门取件运费，但您仍可自费使用上门取件或自行寄回。",
+      "reason": "知识库KB012明确运费险每单限1次，已使用过不退还，未提及禁止上门取件，故可自费使用。",
+      "need_info": []
+    },
+    {
+      "id": "E024",
+      "query": "怎么开发票，我要报销",
+      "split": "dev",
+      "latency_ms": 2050,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 947,
+        "completion_tokens": 108,
+        "total_tokens": 1055
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice_issue",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "电子普通发票可在「我的-订单-订单详情-申请开票」自助开具，抬头与税号由您填写，订单完成后 7 个工作日内开具并发送至预留邮箱。",
+      "reason": "知识库 KB013 明确覆盖发票开具入口与流程",
+      "need_info": []
+    },
+    {
+      "id": "E025",
+      "query": "发票抬头填错了能改吗",
+      "split": "dev",
+      "latency_ms": 2238,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 920,
+        "completion_tokens": 103,
+        "total_tokens": 1023
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice_title_change",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "已开具发票不支持换抬头，需作废后重开。可在开票记录中申请作废并重新填写抬头。",
+      "reason": "知识库 KB013 明确说明已开具发票不支持换抬头，需作废后重开。",
+      "need_info": []
+    },
+    {
+      "id": "E026",
+      "query": "点开票的时候报错500，什么都提交不了",
+      "split": "dev",
+      "latency_ms": 2538,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 917,
+        "completion_tokens": 94,
+        "total_tokens": 1011
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice_error",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.95,
+      "answer": "已为您转接人工客服处理开票报错问题，请稍候。",
+      "reason": "用户描述开票时出现500报错，属于系统异常，需技术排查。",
+      "need_info": []
+    },
+    {
+      "id": "E027",
+      "query": "发票开了三天了还没收到邮件",
+      "split": "dev",
+      "latency_ms": 3130,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 109,
+        "total_tokens": 1081
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "电子普通发票在订单完成后 7 个工作日内开具并发送至预留邮箱，请先检查垃圾邮件，若超时未收到可联系客服。",
+      "reason": "知识库 KB013 明确发票开具时效为 7 个工作日，用户三天未收到属正常范围",
+      "need_info": []
+    },
+    {
+      "id": "E028",
+      "query": "专票怎么开，公司要用",
+      "split": "dev",
+      "latency_ms": 2336,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 100,
+        "total_tokens": 1021
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice_special",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "企业专票需先完成企业认证，然后在「企业中心-发票管理」提交申请，增值税专用发票自受理起 3 个工作日内开具。",
+      "reason": "知识库 KB036 明确覆盖企业专票开具流程",
+      "need_info": []
+    },
+    {
+      "id": "E029",
+      "query": "我的优惠券用不了，一直提示不可用",
+      "split": "dev",
+      "latency_ms": 2035,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 951,
+        "completion_tokens": 106,
+        "total_tokens": 1057
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.79,
+      "answer": "优惠券不可用多为叠加限制：同一订单仅可用 1 张店铺券 + 1 张平台券，品类券与店铺券不可叠加，可在结算页更换使用的券。",
+      "reason": "规则本身清晰，是用户误解叠加规则",
+      "need_info": []
+    },
+    {
+      "id": "E030",
+      "query": "我账户里没有我领的那张券",
+      "split": "dev",
+      "latency_ms": 3051,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 122,
+        "total_tokens": 1059
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "券未显示常见原因：领券时未登录同一账号、券已被其他订单占用、券所属活动已结束但前端未同步。请确认登录账号与领券时一致，并检查券是否已过期或被占用。",
+      "reason": "知识库 KB016 明确覆盖券未显示的常见原因，属于产品使用问题",
+      "need_info": []
+    },
+    {
+      "id": "E031",
+      "query": "券显示已使用，但我订单还没支付呢，钱也被扣了",
+      "split": "dev",
+      "latency_ms": 2930,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 980,
+        "completion_tokens": 128,
+        "total_tokens": 1108
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "券显示已使用但订单未支付，属于核销异常，平台将把券原路退回账户，通常 2 小时内到账。已为您转接人工客服处理扣款问题。",
+      "reason": "用户描述券状态与订单支付状态不一致，属于状态不一致，按优先级判定为 ENGINEERING_BUG 并转人工。",
+      "need_info": []
+    },
+    {
+      "id": "E032",
+      "query": "优惠券过期了能补一张吗",
+      "split": "dev",
+      "latency_ms": 2811,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 960,
+        "completion_tokens": 87,
+        "total_tokens": 1047
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "优惠券自领取起 15 天内有效，过期自动失效且不补发（KB015）。",
+      "reason": "知识库 KB015 明确覆盖优惠券过期规则",
+      "need_info": []
+    },
+    {
+      "id": "E033",
+      "query": "刚买完就降价了能退差价吗",
+      "split": "dev",
+      "latency_ms": 2602,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 111,
+        "total_tokens": 1067
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protection",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "签收后15日内，若商品未标注「不参与价保」且直接降价，可申请价保退差，按当前价减订单实付单价×数量计算，以优惠券形式发放。",
+      "reason": "知识库KB017明确覆盖价保申请规则",
+      "need_info": []
+    },
+    {
+      "id": "E034",
+      "query": "活动价买的，活动结束还能价保吗",
+      "split": "dev",
+      "latency_ms": 2587,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 103,
+        "total_tokens": 1060
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protection",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "活动期间下单的商品参与活动价保，以活动结束后7天内最低价为准补差，但标注「不参与价保」或「特价商品」的商品除外。",
+      "reason": "知识库KB038明确覆盖活动价保规则",
+      "need_info": []
+    },
+    {
+      "id": "E035",
+      "query": "我买的时候明明更便宜，凭什么只补这么点",
+      "split": "dev",
+      "latency_ms": 3451,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 949,
+        "completion_tokens": 114,
+        "total_tokens": 1063
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protection",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.75,
+      "answer": "价格保护按实付差额计算，若使用了优惠券或满减，补差金额会扣除已享优惠部分，具体以订单实付为准。",
+      "reason": "用户质疑补差金额，属于对规则理解偏差，知识库未直接覆盖但可基于通用规则解释",
+      "need_info": []
+    },
+    {
+      "id": "E036",
+      "query": "我的积分为什么没到账",
+      "split": "dev",
+      "latency_ms": 2911,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 973,
+        "completion_tokens": 119,
+        "total_tokens": 1092
+      },
+      "reasoning_chars": 0,
+      "intent": "points_not_arrived",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "积分按实付金额 1 元 = 1 分累积，签收后 7 天到账。若超 7 天未到账，请检查订单是否已签收或发生退款。",
+      "reason": "知识库 KB018 明确积分到账规则，用户问题属于规则咨询",
+      "need_info": []
+    },
+    {
+      "id": "E037",
+      "query": "退款之后积分会扣回吗",
+      "split": "dev",
+      "latency_ms": 2404,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 995,
+        "completion_tokens": 83,
+        "total_tokens": 1078
+      },
+      "reasoning_chars": 0,
+      "intent": "points_refund",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "退款订单的积分会同步扣回，具体规则见 KB018。",
+      "reason": "知识库 KB018 明确说明退款订单积分同步扣回",
+      "need_info": []
+    },
+    {
+      "id": "E038",
+      "query": "会员自动续费昨天又扣了我 25 块，怎么关掉",
+      "split": "dev",
+      "latency_ms": 2957,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 971,
+        "completion_tokens": 121,
+        "total_tokens": 1092
+      },
+      "reasoning_chars": 0,
+      "intent": "membership_autorenew_cancel",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "可在小程序「我的-设置-支付与会员-自动续费」关闭，关闭后当期权益保留至到期日。已扣款且在 7 日内未使用的，可申请一次性退款并关闭续费。",
+      "reason": "知识库 KB019 明确覆盖自动续费关闭路径与退款条件",
+      "need_info": []
+    },
+    {
+      "id": "E039",
+      "query": "我的会员等级怎么降级了",
+      "split": "dev",
+      "latency_ms": 3108,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 977,
+        "completion_tokens": 120,
+        "total_tokens": 1097
+      },
+      "reasoning_chars": 0,
+      "intent": "membership_level",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "会员等级按近12个月实付金额自动调整，若近期退款或消费减少，等级可能下降。可在「我的-会员中心」查看当前等级与升级进度。",
+      "reason": "知识库KB018明确说明会员等级按近12个月实付金额自动升级，降级可能因消费周期变化或退款导致",
+      "need_info": []
+    },
+    {
+      "id": "E040",
+      "query": "收到一箱牛奶全馊了，还有股臭味",
+      "split": "dev",
+      "latency_ms": 3346,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 977,
+        "completion_tokens": 104,
+        "total_tokens": 1081
+      },
+      "reasoning_chars": 0,
+      "intent": "quality_issue",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "请提供整体照片、包装标签照片及生产日期批次，签收后24小时内提交可认定质量问题，涉及食品安全疑虑将先行赔付。",
+      "reason": "知识库KB020明确覆盖商品质量问题认定与凭证，且涉及食品安全疑虑可先行赔付",
+      "need_info": []
+    },
+    {
+      "id": "E041",
+      "query": "面包里面有个硬异物，我差点咬着",
+      "split": "dev",
+      "latency_ms": 2473,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 842,
+        "completion_tokens": 98,
+        "total_tokens": 940
+      },
+      "reasoning_chars": 0,
+      "intent": "food_safety",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "根据KB039，疑似食品安全问题（如异物），您提交凭证后平台先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论。",
+      "reason": "知识库KB039明确覆盖异物问题",
+      "need_info": []
+    },
+    {
+      "id": "E042",
+      "query": "吃了一包之后拉肚子去医院了",
+      "split": "dev",
+      "latency_ms": 2751,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 754,
+        "completion_tokens": 105,
+        "total_tokens": 859
+      },
+      "reasoning_chars": 0,
+      "intent": "food_safety_claim",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "如疑似食品安全问题（如腹泻就医），请提交凭证，平台将按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券。",
+      "reason": "用户描述腹泻就医，符合 KB039 食品安全先行赔付条件",
+      "need_info": []
+    },
+    {
+      "id": "E043",
+      "query": "保质期写了12个月，生产日期是去年的，算临期吗",
+      "split": "dev",
+      "latency_ms": 2659,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 976,
+        "completion_tokens": 114,
+        "total_tokens": 1090
+      },
+      "reasoning_chars": 0,
+      "intent": "expiry_date",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "根据 KB021，商品到手时剩余保质期低于标示保质期 2/3 的，可申请退款或换货。您可计算剩余天数是否低于 8 个月（12 个月的 2/3）。",
+      "reason": "知识库 KB021 明确覆盖临期判定标准",
+      "need_info": []
+    },
+    {
+      "id": "E044",
+      "query": "收到的商品和我下单的规格不一样",
+      "split": "dev",
+      "latency_ms": 2801,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 959,
+        "completion_tokens": 107,
+        "total_tokens": 1066
+      },
+      "reasoning_chars": 0,
+      "intent": "order_mismatch",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "商品与订单规格不符，可在订单详情点击「申请售后」选择「换货」，上传问题照片并说明期望规格，平台48小时内给出结论，往返运费由平台承担。",
+      "reason": "知识库KB041明确覆盖换货申请条件与流程",
+      "need_info": []
+    },
+    {
+      "id": "E045",
+      "query": "买了 5 件只收到 3 件",
+      "split": "dev",
+      "latency_ms": 2061,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 989,
+        "completion_tokens": 99,
+        "total_tokens": 1088
+      },
+      "reasoning_chars": 0,
+      "intent": "missing_items",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "少件漏件由平台全额承担往返运费并优先补发；请在收货 48 小时内核对数量并申请，逾期需提供开箱视频。",
+      "reason": "知识库 KB022 明确覆盖少件漏件处理",
+      "need_info": []
+    },
+    {
+      "id": "E046",
+      "query": "还多发我一盒，不要了怎么退回去",
+      "split": "dev",
+      "latency_ms": 3211,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 983,
+        "completion_tokens": 99,
+        "total_tokens": 1082
+      },
+      "reasoning_chars": 0,
+      "intent": "return_extra_item",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "多发商品请寄回，平台承担运费。请在收货48小时内联系客服并提供开箱视频，逾期需自行承担运费。",
+      "reason": "知识库KB022明确覆盖多发部分由用户寄回，平台承担运费",
+      "need_info": []
+    },
+    {
+      "id": "E047",
+      "query": "我住的地方能送吗",
+      "split": "dev",
+      "latency_ms": 2567,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 767,
+        "completion_tokens": 104,
+        "total_tokens": 871
+      },
+      "reasoning_chars": 0,
+      "intent": "delivery_coverage",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "可在商品详情页「配送」一栏输入收货地址查询是否可配送。当前支持全国312个城市次日达，部分偏远地区为隔日达或暂不开通。",
+      "reason": "知识库KB023明确覆盖配送范围查询方法",
+      "need_info": []
+    },
+    {
+      "id": "E048",
+      "query": "西藏那边能不能配送",
+      "split": "dev",
+      "latency_ms": 2532,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 952,
+        "completion_tokens": 102,
+        "total_tokens": 1054
+      },
+      "reasoning_chars": 0,
+      "intent": "delivery_coverage",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "西藏部分区县支持配送，但为隔日达或暂不开通。下单前可在商品详情页「配送」栏输入收货地址查询是否可配送。",
+      "reason": "知识库 KB023 明确覆盖西藏配送范围说明",
+      "need_info": []
+    },
+    {
+      "id": "E049",
+      "query": "运费多少钱，满多少免运费",
+      "split": "dev",
+      "latency_ms": 2644,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 112,
+        "total_tokens": 1081
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_fee",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "订单实付满99元免配送费，不满99元收取8元配送费；生鲜订单免配送费。大件商品（单件超过20kg或含冷链）不参与满减免运费。",
+      "reason": "知识库KB024明确覆盖运费与免运费规则",
+      "need_info": []
+    },
+    {
+      "id": "E050",
+      "query": "小程序打开就白屏，什么都点不了",
+      "split": "dev",
+      "latency_ms": 2302,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 92,
+        "total_tokens": 1048
+      },
+      "reasoning_chars": 0,
+      "intent": "app_white_screen",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.95,
+      "answer": "已为您转接人工客服处理白屏问题，请稍候。",
+      "reason": "用户描述白屏，属于报错类问题，按优先级1处理",
+      "need_info": []
+    },
+    {
+      "id": "E051",
+      "query": "登录不上去，点了没反应",
+      "split": "dev",
+      "latency_ms": 2665,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 99,
+        "total_tokens": 951
+      },
+      "reasoning_chars": 0,
+      "intent": "login_failure",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "登录无响应可能为客户端异常，已为您转接人工客服排查，请稍候。",
+      "reason": "用户描述登录无响应，属于报错/白屏类问题，按优先级1处理",
+      "need_info": []
+    },
+    {
+      "id": "E052",
+      "query": "怎么注销账号",
+      "split": "dev",
+      "latency_ms": 2368,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 107,
+        "total_tokens": 1063
+      },
+      "reasoning_chars": 0,
+      "intent": "account_cancel",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "注销路径：我的-设置-账号与安全-注销账号。需结清未完成订单与欠款，注销后15个工作日内删除数据，订单发票记录保留3年。",
+      "reason": "知识库KB026明确覆盖账号注销流程与数据保留规则",
+      "need_info": []
+    },
+    {
+      "id": "E053",
+      "query": "换了手机号之后我原来的订单看不到",
+      "split": "dev",
+      "latency_ms": 2500,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 948,
+        "completion_tokens": 92,
+        "total_tokens": 1040
+      },
+      "reasoning_chars": 0,
+      "intent": "account_order_migration",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "更换手机号后原账号订单不迁移，请使用原手机号登录查看历史订单。",
+      "reason": "知识库 KB025 明确说明更换手机号后原账号订单不迁移",
+      "need_info": []
+    },
+    {
+      "id": "E054",
+      "query": "你们是不是把我的信息卖给别人了，最近好多骚扰电话",
+      "split": "dev",
+      "latency_ms": 2587,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 94,
+        "total_tokens": 1027
+      },
+      "reasoning_chars": 0,
+      "intent": "privacy_concern",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "我们不会向第三方出售您的个人信息，仅收集交易与配送必需信息，配送信息仅提供给承运商。详见 KB027。",
+      "reason": "知识库 KB027 明确说明不会出售个人信息",
+      "need_info": []
+    },
+    {
+      "id": "E055",
+      "query": "怎么关掉营销短信",
+      "split": "dev",
+      "latency_ms": 2906,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 108,
+        "total_tokens": 1065
+      },
+      "reasoning_chars": 0,
+      "intent": "marketing_sms_opt_out",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "营销短信可回复「TD」退订，或在小程序「我的-消息设置-营销通知」关闭。订单与物流类通知为服务类消息，不受影响。",
+      "reason": "知识库 KB028 明确覆盖营销短信退订方式",
+      "need_info": []
+    },
+    {
+      "id": "E056",
+      "query": "商品一直显示有货但下单提示无货",
+      "split": "dev",
+      "latency_ms": 2151,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 116,
+        "total_tokens": 1053
+      },
+      "reasoning_chars": 0,
+      "intent": "stock_mismatch",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "页面显示有货但下单失败，通常是同批次库存被并发占用，属正常锁定机制，可重新下单或选择同款替代品；若多次出现可提交页面截图与时间点，由技术侧核查库存服务。",
+      "reason": "知识库 KB030 明确覆盖库存与实际不符的处理",
+      "need_info": []
+    },
+    {
+      "id": "E057",
+      "query": "什么时候能补货",
+      "split": "dev",
+      "latency_ms": 2372,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 91,
+        "total_tokens": 1021
+      },
+      "reasoning_chars": 0,
+      "intent": "restock_inquiry",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询补货时间，请稍候。",
+      "reason": "补货时间需查询实时库存数据，模型无权限",
+      "need_info": [
+        "商品名称"
+      ]
+    },
+    {
+      "id": "E058",
+      "query": "我开团还差一个人，快来帮我砍一刀",
+      "split": "dev",
+      "latency_ms": 2998,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 106,
+        "total_tokens": 1039
+      },
+      "reasoning_chars": 0,
+      "intent": "group_buy_invite",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "拼团有效期24小时，超时未成团将全额退款。您可分享拼团链接邀请好友参团，成团后即可发货。",
+      "reason": "知识库KB031覆盖拼团规则，用户请求属于正常拼团邀请",
+      "need_info": []
+    },
+    {
+      "id": "E059",
+      "query": "拼团差一个人没成团，钱什么时候退",
+      "split": "dev",
+      "latency_ms": 2610,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 932,
+        "completion_tokens": 100,
+        "total_tokens": 1032
+      },
+      "reasoning_chars": 0,
+      "intent": "group_buy_refund",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "拼团有效期24小时，超时未成团将全额退款并原路退回，具体到账时间以支付渠道为准。",
+      "reason": "知识库KB031明确覆盖拼团超时未成团的退款规则",
+      "need_info": []
+    },
+    {
+      "id": "E060",
+      "query": "我要投诉你们，太失望了",
+      "split": "dev",
+      "latency_ms": 2759,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 756,
+        "completion_tokens": 92,
+        "total_tokens": 848
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.85,
+      "answer": "非常抱歉给您带来不好的体验。请问您要投诉的具体问题是什么？",
+      "reason": "用户仅表达投诉意愿，未提供具体投诉内容，缺少必要参数",
+      "need_info": [
+        "投诉具体问题"
+      ]
+    },
+    {
+      "id": "E061",
+      "query": "以旧换新怎么参加",
+      "split": "holdout",
+      "latency_ms": 2443,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 971,
+        "completion_tokens": 91,
+        "total_tokens": 1062
+      },
+      "reasoning_chars": 0,
+      "intent": "trade_in_participation",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询以旧换新活动规则，请稍候。",
+      "reason": "知识库未包含以旧换新相关条款",
+      "need_info": []
+    },
+    {
+      "id": "E062",
+      "query": "积分能换什么东西",
+      "split": "holdout",
+      "latency_ms": 2693,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 941,
+        "completion_tokens": 101,
+        "total_tokens": 1042
+      },
+      "reasoning_chars": 0,
+      "intent": "points_redemption",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询积分兑换商品详情，请稍候。",
+      "reason": "知识库 KB018 仅说明积分累积与有效期，未提及积分可兑换的商品或服务，无法回答",
+      "need_info": []
+    },
+    {
+      "id": "E063",
+      "query": "实物和图片有色差，能退吗",
+      "split": "holdout",
+      "latency_ms": 3424,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 866,
+        "completion_tokens": 115,
+        "total_tokens": 981
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "色差属于商品与描述不符，可在签收次日起7日内申请无理由退货，需保持商品完好、配件齐全。定制类、拆封贴身用品等除外。",
+      "reason": "知识库KB011明确覆盖七天无理由退货范围，色差可归入商品与描述不符情形",
+      "need_info": []
+    },
+    {
+      "id": "E064",
+      "query": "能指定时间配送吗",
+      "split": "holdout",
+      "latency_ms": 2033,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 85,
+        "total_tokens": 1021
+      },
+      "reasoning_chars": 0,
+      "intent": "delivery_time",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询指定时间配送服务，请稍候。",
+      "reason": "知识库无指定时间配送相关条款",
+      "need_info": []
+    },
+    {
+      "id": "E065",
+      "query": "自提点列表在哪看",
+      "split": "holdout",
+      "latency_ms": 2517,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 107,
+        "total_tokens": 867
+      },
+      "reasoning_chars": 0,
+      "intent": "pickup_point_query",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "您可在订单详情页点击「修改收货地址」，选择「自提点」查看附近可选自提点列表（KB040）。",
+      "reason": "用户询问入口位置，属于产品交互问题，知识库 KB040 提及自提点相关操作",
+      "need_info": []
+    },
+    {
+      "id": "E066",
+      "query": "香港能发吗",
+      "split": "holdout",
+      "latency_ms": 2334,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 90,
+        "total_tokens": 777
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_region",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询香港地区配送政策，请稍候。",
+      "reason": "知识库未命中香港配送条款，无法确认是否支持",
+      "need_info": []
+    },
+    {
+      "id": "E067",
+      "query": "个体工商户能开专票吗",
+      "split": "holdout",
+      "latency_ms": 2524,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 920,
+        "completion_tokens": 106,
+        "total_tokens": 1026
+      },
+      "reasoning_chars": 0,
+      "intent": "invoice_special",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.0,
+      "answer": "已为您转接人工客服，确认个体工商户开具增值税专用发票的资质要求，请稍候。",
+      "reason": "知识库仅说明企业认证后可申请专票，未明确个体工商户是否属于企业认证范围，无对应条款。",
+      "need_info": []
+    },
+    {
+      "id": "E068",
+      "query": "会员能给家人共用吗",
+      "split": "holdout",
+      "latency_ms": 2599,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 89,
+        "total_tokens": 1046
+      },
+      "reasoning_chars": 0,
+      "intent": "member_sharing",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.0,
+      "answer": "已为您转接人工客服，关于会员是否可给家人共用的问题，请稍候。",
+      "reason": "知识库中无会员共用相关条款",
+      "need_info": []
+    },
+    {
+      "id": "E069",
+      "query": "价保不参与的商品能人工申诉吗",
+      "split": "holdout",
+      "latency_ms": 3380,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 108,
+        "total_tokens": 1044
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protection_appeal",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服，核实该商品是否支持人工申诉价保，请稍候。",
+      "reason": "知识库未明确标注不参与价保的商品能否人工申诉，需人工核查",
+      "need_info": [
+        "商品链接或订单号"
+      ]
+    },
+    {
+      "id": "E070",
+      "query": "能指定时间送到自提点吗",
+      "split": "holdout",
+      "latency_ms": 1897,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 922,
+        "completion_tokens": 88,
+        "total_tokens": 1010
+      },
+      "reasoning_chars": 0,
+      "intent": "delivery_time",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服，确认自提点是否支持指定时间送达。",
+      "reason": "知识库无自提点指定送达时间的条款",
+      "need_info": []
+    },
+    {
+      "id": "E071",
+      "query": "预售定金可以退吗",
+      "split": "holdout",
+      "latency_ms": 2281,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 941,
+        "completion_tokens": 96,
+        "total_tokens": 1037
+      },
+      "reasoning_chars": 0,
+      "intent": "presale_deposit_refund",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "预售商品若延迟发货超7天，可无理由取消订单并全额退款，定金与尾款一并原路退回。",
+      "reason": "知识库KB029明确覆盖预售定金退款规则",
+      "need_info": []
+    },
+    {
+      "id": "E072",
+      "query": "大宗采购的折扣是多少",
+      "split": "holdout",
+      "latency_ms": 3165,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 122,
+        "total_tokens": 1059
+      },
+      "reasoning_chars": 0,
+      "intent": "bulk_purchase_discount",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "大宗采购的具体折扣需根据采购量、商品品类及企业认证等级综合评估，知识库暂无统一折扣标准，已为您转接人工客服。",
+      "reason": "知识库KB035仅说明企业认证后可享阶梯价，但未给出具体折扣数值，属于知识库未覆盖条款",
+      "need_info": []
+    },
+    {
+      "id": "E073",
+      "query": "订单页找不到申请售后的按钮",
+      "split": "holdout",
+      "latency_ms": 3708,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 115,
+        "total_tokens": 1094
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_entry",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "申请售后入口在「我的-我的订单」选择对应订单，点击「申请售后」按钮。若未显示，可能是订单状态不支持售后或已过售后时效，请确认订单状态。",
+      "reason": "用户询问入口位置，属于产品体验问题，知识库KB003明确给出路径",
+      "need_info": []
+    },
+    {
+      "id": "E074",
+      "query": "人工客服入口在哪找不到",
+      "split": "holdout",
+      "latency_ms": 3017,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 947,
+        "completion_tokens": 103,
+        "total_tokens": 1050
+      },
+      "reasoning_chars": 0,
+      "intent": "customer_service_entry",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "人工客服入口：小程序首页右下角「我的」→「联系客服」→ 输入“人工”即可转接。",
+      "reason": "用户询问入口位置，属于产品交互问题，知识库未明确但可基于常见路径回答",
+      "need_info": []
+    },
+    {
+      "id": "E075",
+      "query": "帮我算一下买 5 盒还是买 3 盒赠品哪个更划算",
+      "split": "holdout",
+      "latency_ms": 3537,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 998,
+        "completion_tokens": 104,
+        "total_tokens": 1102
+      },
+      "reasoning_chars": 0,
+      "intent": "promotion_compare",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.75,
+      "answer": "请提供商品名称或商品ID，以便我为您比较5盒与3盒赠品方案的优惠力度。",
+      "reason": "用户未提供具体商品信息，无法计算优惠，需补充商品参数",
+      "need_info": [
+        "商品名称或商品ID"
+      ]
+    },
+    {
+      "id": "E076",
+      "query": "我要给我爸妈买中秋礼盒，有什么推荐",
+      "split": "holdout",
+      "latency_ms": 2921,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 104,
+        "total_tokens": 1040
+      },
+      "reasoning_chars": 0,
+      "intent": "product_recommend",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.7,
+      "answer": "中秋礼盒推荐请查看小程序首页「中秋专区」，有月饼、茶叶、养生食品等分类，具体商品以页面展示为准。",
+      "reason": "用户询问推荐，属于一般咨询，知识库无特定条款，但可引导至专区",
+      "need_info": []
+    }
+  ]
+}

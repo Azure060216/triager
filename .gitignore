@@ -1,0 +1,39 @@
+# ---- 密钥：只走环境变量或本地 .env，永不入库 ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ---- 无头浏览器每次跑脚本都会生成的临时 profile（单次可达十几 MB） ----
+_edge_tmp_*/
+_edge_tmp_*/
+.edge_profile/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地私有数据 ----
+# 原始语料（含未脱敏原文与可点回原页的签名链接）与本地回滚备份
+# 不进公开仓库，本地副本在 workspace/_private/triage_desk_pre_public/
+_private/
+*.bak_*
+
+# ---- 说明 ----
+# results/ctx_*.json 是导出的 prompt 上下文（当前 21 MB + 归档 13 MB，合计约 34 MB），
+# 可用 `python scripts/export_contexts.py` 一键重新生成，所以默认不入库。
+# 如果希望连"我真实发给模型的 prompt"也一起公开，把下面这两行注释掉即可
+# （仓库会从约 5 MB 涨到约 39 MB）。
+results/ctx_*.json
+results/history/ctx_*.json

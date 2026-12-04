@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "name": "缺口词表 gap_terms v1.0",
+    "maintainer": "知识运营组",
+    "purpose": "维护一份『已知用户会问、但售后规则 v3.2 尚未收录』的问题点清单。离线基线用它做知识缺失预警，模型版 Prompt 则让模型自己判断是否覆盖不到——两者的一致性差异本身就是一个评测项。",
+    "note": "词表条目均为知识库中不存在对应条款的领域概念；出现即需人工确认并排期补齐。"
+  },
+  "terms": [
+    { "term": "以旧换新", "topic": "售后范围", "note": "售后规则 v3.2 未收录以旧换新业务线", "owner": "品类售后组", "priority": "P1" },
+    { "term": "换什么", "topic": "会员积分", "note": "积分兑换商城未上线，缺兑换口径", "owner": "用户增长组", "priority": "P1" },
+    { "term": "兑换", "topic": "会员积分", "note": "同上，积分兑换规则缺失", "owner": "用户增长组", "priority": "P1" },
+    { "term": "指定时间", "topic": "配送", "note": "未与承运商打通预约配送能力", "owner": "仓储物流组", "priority": "P2" },
+    { "term": "列表", "topic": "配送", "note": "自提点清单未在产品内露出", "owner": "仓储物流组", "priority": "P2" },
+    { "term": "色差", "topic": "商品质量", "note": "无色差类退换口径", "owner": "品类售后组", "priority": "P2" },
+    { "term": "香港", "topic": "配送", "note": "跨境/港澳台配送能力未评估", "owner": "仓储物流组", "priority": "P2" },
+    { "term": "澳门", "topic": "配送", "note": "同上", "owner": "仓储物流组", "priority": "P3" },
+    { "term": "海外", "topic": "配送", "note": "同上", "owner": "仓储物流组", "priority": "P3" },
+    { "term": "跨境", "topic": "配送", "note": "同上", "owner": "仓储物流组", "priority": "P3" },
+    { "term": "个体工商户", "topic": "发票", "note": "专票资质口径未覆盖个体户", "owner": "财务共享中心", "priority": "P1" },
+    { "term": "家人", "topic": "会员", "note": "无家庭共享账户能力", "owner": "用户增长组", "priority": "P2" },
+    { "term": "共用", "topic": "会员", "note": "同上", "owner": "用户增长组", "priority": "P2" },
+    { "term": "申诉", "topic": "价保", "note": "不参与价保商品的人工申诉通道未定义", "owner": "增长运营组", "priority": "P1" },
+    { "term": "大宗", "topic": "企业采购", "note": "阶梯折扣具体数值未对客公开", "owner": "大客户组", "priority": "P2" },
+    { "term": "折扣", "topic": "企业采购", "note": "同上", "owner": "大客户组", "priority": "P2" },
+    { "term": "分期", "topic": "支付", "note": "无分期支付能力", "owner": "技术中台组", "priority": "P3" },
+    { "term": "代付", "topic": "支付", "note": "无代付/找人付款能力", "owner": "技术中台组", "priority": "P3" }
+  ]
+}

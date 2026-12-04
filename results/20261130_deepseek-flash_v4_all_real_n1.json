@@ -1,0 +1,2308 @@
+{
+  "meta": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "prompt_version": "v4",
+    "split": "all",
+    "dataset": "real",
+    "thinking": "disabled",
+    "reasoning_effort": null,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "temperature_effective": true,
+    "max_tokens": 900,
+    "started_at": "2026-11-30T13:52:00.918243+00:00",
+    "finished_at": "2026-11-30T13:53:14.471961+00:00",
+    "duration_s": 73.55,
+    "n_total": 108,
+    "n_ok": 108,
+    "n_fail": 0,
+    "failed_ids": [],
+    "latency_ms": {
+      "p50": 1341,
+      "p95": 1832,
+      "mean": 1347.8
+    },
+    "usage": {
+      "prompt_tokens": 160048,
+      "completion_tokens": 12315,
+      "total_tokens": 172363
+    },
+    "cost_usd_offpeak_estimate": 0.0314,
+    "price_per_1m_snapshot_2026_11": {
+      "in": 0.15,
+      "out": 0.6
+    },
+    "runner": "scripts/run_deepseek.py",
+    "note": "思考模式下 temperature/top_p 不生效（官方文档明示：设置不报错但无效）"
+  },
+  "rows": [
+    {
+      "id": "R001",
+      "query": "昨天买的蜜瓜切开里面发霉了，这种能退吗",
+      "split": "dev",
+      "latency_ms": 1241,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1467,
+        "completion_tokens": 124,
+        "total_tokens": 1591
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "可以退。生鲜类需在签收后24小时内提交质量问题凭证：整体照片+包装标签照片+生产日期批次（KB020）。发霉涉及食品安全疑虑，按食品安全流程先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（KB039）。",
+      "reason": "生鲜质量问题在签收24小时内可退，且发霉属食品安全疑虑，适用KB020与KB039先行赔付口径",
+      "need_info": []
+    },
+    {
+      "id": "R002",
+      "query": "买的一盒鸡蛋打开全是黑斑发霉，还能退吗",
+      "split": "dev",
+      "latency_ms": 1529,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1467,
+        "completion_tokens": 113,
+        "total_tokens": 1580
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "可以退。鸡蛋发霉属食品安全疑虑，按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券，无需等质检结论；请提交整体照片、包装标签及生产日期批次凭证（KB020）。",
+      "reason": "发霉变质属食品安全问题，KB039 明确先行赔付流程，KB020 给出凭证要求，可按条款口径直接回答",
+      "need_info": []
+    },
+    {
+      "id": "R003",
+      "query": "买的猪肉做出来有股异味，不敢吃了",
+      "split": "dev",
+      "latency_ms": 1480,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1391,
+        "completion_tokens": 96,
+        "total_tokens": 1487
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "涉及食品安全疑虑的，按食品安全流程先行赔付，无需等待质检结论。请保留整体照片、包装标签及生产日期批次凭证，我为您转接处理（依据 KB020）。",
+      "reason": "用户反馈猪肉异味、不敢食用，属食品安全疑虑，KB020 明确可直接走食品安全流程先行赔付",
+      "need_info": []
+    },
+    {
+      "id": "R004",
+      "query": "青虾仁收到就有腐臭味，商家说我超过 6 小时才反馈",
+      "split": "holdout",
+      "latency_ms": 2053,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1471,
+        "completion_tokens": 144,
+        "total_tokens": 1615
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "生鲜类商品需在签收后 24 小时内提交凭证（整体照片+包装标签+生产日期批次）；涉及变质等食品安全疑虑的，按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券，无需等待质检结论，商家所称 6 小时并非平台口径（依据 KB020、KB039）。",
+      "reason": "知识库 KB020 明确生鲜 24 小时凭证时效，KB039 覆盖变质类食品安全先行赔付，可用条款口径直接回答，无需实时状态",
+      "need_info": []
+    },
+    {
+      "id": "R005",
+      "query": "蒜蓉放冰箱几天就发白变臭了，商家不退款",
+      "split": "dev",
+      "latency_ms": 1356,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1465,
+        "completion_tokens": 134,
+        "total_tokens": 1599
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.86,
+      "answer": "生鲜类商品签收后 24 小时内可提交凭证申请退款；若涉及变质等食品安全疑虑，按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券，无需等待质检结论。请保留整体照片、包装标签及生产日期批次（依据 KB020、KB039）。",
+      "reason": "用户描述生鲜变质且商家拒退，知识库 KB020/KB039 已覆盖质量问题凭证与食品安全先行赔付口径，可按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R006",
+      "query": "茉莉蜜茶瓶身鼓起来了，喝一口味道不对",
+      "split": "dev",
+      "latency_ms": 1394,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1457,
+        "completion_tokens": 117,
+        "total_tokens": 1574
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "瓶身鼓胀、味道异常疑似变质，属食品安全问题。请保留商品与包装，拍照上传整体、标签及生产日期批次凭证，平台将按 KB039 先行全额退款并按实付 2 倍发放无门槛券，无需等待质检结论。",
+      "reason": "用户描述变质异味，命中食品安全先行赔付条款 KB039，知识库已覆盖该问题类型，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R007",
+      "query": "花生豆拆开才发现生产日期已经过期了",
+      "split": "dev",
+      "latency_ms": 1095,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1460,
+        "completion_tokens": 109,
+        "total_tokens": 1569
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.92,
+      "answer": "过期仍在售属食品安全问题，请提交整体照片、包装标签及生产日期批次凭证，平台将先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039、KB020）。",
+      "reason": "用户反馈商品过期，属食品安全先行赔付场景，知识库 KB039/KB020 已覆盖，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R008",
+      "query": "买的奶茶收到发现上个月就过期了",
+      "split": "holdout",
+      "latency_ms": 1341,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1451,
+        "completion_tokens": 102,
+        "total_tokens": 1553
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.95,
+      "answer": "过期仍在售属疑似食品安全问题，您提交凭证后平台先行全额退款，并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039）。请保留整体照片、包装标签及生产日期批次。",
+      "reason": "用户描述过期商品，命中 KB039 食品安全先行赔付口径，可按条款直接回答",
+      "need_info": []
+    },
+    {
+      "id": "R009",
+      "query": "奶粉开罐发现有活虫，平台只肯退一罐",
+      "split": "dev",
+      "latency_ms": 1394,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1444,
+        "completion_tokens": 128,
+        "total_tokens": 1572
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "奶粉开罐发现活虫属食品安全问题，按 KB039 先行赔付承诺：提交凭证后平台应全额退款并按实付金额 2 倍发放无门槛券，无需等待质检结论；情节严重将移交监管。凭证要求见 KB020（整体照片+包装标签+生产日期批次）。",
+      "reason": "用户描述疑似食品安全问题（活虫），知识库 KB039 明确先行赔付口径，可直接按条款回答，无需实时订单状态",
+      "need_info": []
+    },
+    {
+      "id": "R010",
+      "query": "标称十斤的竹炭，连包装称才 4.9 公斤",
+      "split": "dev",
+      "latency_ms": 1475,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1486,
+        "completion_tokens": 112,
+        "total_tokens": 1598
+      },
+      "reasoning_chars": 0,
+      "intent": "wrong_item",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.86,
+      "answer": "标称十斤（5公斤）连包装仅4.9公斤，属少件/短量，依据 KB022 平台全额承担往返运费并优先补发；请在收货48小时内核对并申请，逾期需提供开箱视频。",
+      "reason": "用户描述数量短少，属发错货/少件漏件场景，KB022 已覆盖处理口径与时效",
+      "need_info": []
+    },
+    {
+      "id": "R011",
+      "query": "买了三箱烤梨只收到两箱，三个单号填的是同一个",
+      "split": "dev",
+      "latency_ms": 1359,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1508,
+        "completion_tokens": 85,
+        "total_tokens": 1593
+      },
+      "reasoning_chars": 0,
+      "intent": "wrong_item",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "少件由平台全额承担往返运费并优先补发，请在收货 48 小时内核对数量并申请，逾期需提供开箱视频（依据 KB022）。",
+      "reason": "知识库 KB022 覆盖少件漏件处理口径，可按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R012",
+      "query": "某品牌烂了申请退货，上门取走了但退款一直没到",
+      "split": "holdout",
+      "latency_ms": 921,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1509,
+        "completion_tokens": 88,
+        "total_tokens": 1597
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实这笔退货退款的实时进度，请稍候。",
+      "reason": "用户询问某笔订单退款当前到哪一步，属实时状态查询，需客服查询订单系统，Agent 无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R013",
+      "query": "六罐奶粉四罐没卡扣，一罐盖子裂了",
+      "split": "dev",
+      "latency_ms": 1135,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1490,
+        "completion_tokens": 120,
+        "total_tokens": 1610
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.88,
+      "answer": "您反馈的奶粉卡扣缺失、盖子开裂属商品质量问题，请在签收后 7 天内提交整体照片、包装标签照片及生产日期批次凭证（依据 KB020），凭证齐全可按质量问题处理，运费由平台承担（依据 KB010）。",
+      "reason": "用户描述商品破损/缺件，属商品质量问题，知识库 KB020、KB010 已覆盖凭证要求与运费口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R014",
+      "query": "面包还在保质期里就长霉了，怎么处理",
+      "split": "dev",
+      "latency_ms": 1345,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1493,
+        "completion_tokens": 108,
+        "total_tokens": 1601
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "面包在保质期内长霉属质量问题，请在签收后 7 天内提交整体照片、包装标签照片及生产日期批次，凭证齐全可按质量问题处理（依据 KB020）；涉及食品安全疑虑的，直接按食品安全流程先行赔付，无需等待质检结论。",
+      "reason": "知识库 KB020 覆盖商品质量问题认定与凭证要求，可按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R015",
+      "query": "火腿肠拆开里面有硬物，像骨头又像塑料",
+      "split": "dev",
+      "latency_ms": 1049,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1444,
+        "completion_tokens": 112,
+        "total_tokens": 1556
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.92,
+      "answer": "这属于食品安全疑虑，您提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论（依据 KB039）。请提供整体照片、包装标签照片及生产日期批次（依据 KB020）。",
+      "reason": "用户描述食品内异物，命中 KB039 食品安全先行赔付与 KB020 凭证要求，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R016",
+      "query": "瑞士卷里吃出异物，能整单退吗",
+      "split": "holdout",
+      "latency_ms": 1232,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1465,
+        "completion_tokens": 123,
+        "total_tokens": 1588
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "可以。吃出异物属食品安全问题，按 KB039 先行赔付：提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等质检结论；凭证要求见 KB020（整体照片+包装标签+生产日期批次）。",
+      "reason": "异物属食品安全疑虑，KB039 明确先行全额退款并 2 倍券，KB020 给出凭证口径，可直接按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R017",
+      "query": "买的鲜梨切开里面烂了，吃了还拉肚子",
+      "split": "dev",
+      "latency_ms": 1468,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1443,
+        "completion_tokens": 124,
+        "total_tokens": 1567
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.93,
+      "answer": "您的情况属于食品安全疑虑，按 KB039 先行赔付：提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论；请保留烂果整体照片、包装标签照片及生产日期批次（KB020）。",
+      "reason": "鲜梨内部腐烂并腹泻就医属疑似食品安全问题，KB039 明确先行赔付流程，KB020 给出凭证要求，可按条款口径直接回答",
+      "need_info": []
+    },
+    {
+      "id": "R018",
+      "query": "买的牛奶到货发现已经过期还发酸",
+      "split": "dev",
+      "latency_ms": 1227,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 113,
+        "total_tokens": 1565
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.92,
+      "answer": "疑似食品安全问题（过期、变质），请提交整体照片、包装标签照片及生产日期批次凭证，平台将先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039、KB020）。",
+      "reason": "用户描述过期且发酸，属食品安全先行赔付场景，知识库 KB039/KB020 已覆盖，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R019",
+      "query": "披萨里吃出毛发，平台让我自己找商家",
+      "split": "dev",
+      "latency_ms": 1472,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1443,
+        "completion_tokens": 120,
+        "total_tokens": 1563
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "食品中出现毛发属食品安全问题，无需您自行联系商家。提交凭证后平台先行全额退款，并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039）。凭证要求：整体照片+包装标签照片+生产日期批次（依据 KB020）。",
+      "reason": "用户描述食品安全异物问题，知识库 KB039 明确先行赔付流程，KB020 给出凭证要求，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R020",
+      "query": "辣条有刺鼻化学味，吃了恶心",
+      "split": "holdout",
+      "latency_ms": 1414,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1441,
+        "completion_tokens": 118,
+        "total_tokens": 1559
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "疑似食品安全问题，请保留商品与包装，提交整体照片、包装标签照片及生产日期批次凭证，平台将先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039、KB020）。",
+      "reason": "用户描述异味并出现身体不适，属食品安全疑虑，KB039 明确先行赔付流程，KB020 说明凭证要求，可按条款口径直接回答",
+      "need_info": []
+    },
+    {
+      "id": "R021",
+      "query": "外卖里吃出铁丝划伤喉咙，只赔十元红包",
+      "split": "dev",
+      "latency_ms": 1580,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1445,
+        "completion_tokens": 111,
+        "total_tokens": 1556
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "您的情况属于食品安全问题，依据 KB039，提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论；情节严重的将移交监管并永久取消商家合作。凭证要求见 KB020。",
+      "reason": "用户描述疑似食品安全问题（异物）且对赔付不满，KB039 已覆盖先行赔付口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R022",
+      "query": "香辣蟹发黑发臭，根本没法吃",
+      "split": "dev",
+      "latency_ms": 1053,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1456,
+        "completion_tokens": 109,
+        "total_tokens": 1565
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "疑似食品安全问题（变质发臭），请提交整体照片、包装标签照片及生产日期批次凭证，平台将按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券，无需等待质检结论。",
+      "reason": "用户描述食品变质发臭，属食品安全情形，知识库 KB039 已覆盖先行赔付口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R023",
+      "query": "便利店买到过期食品，沟通无果",
+      "split": "dev",
+      "latency_ms": 1411,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1450,
+        "completion_tokens": 106,
+        "total_tokens": 1556
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "疑似食品安全问题（如过期仍在售），提交凭证后平台先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论；情节严重的移交监管并永久取消商家合作（依据 KB039）。",
+      "reason": "用户描述过期食品且沟通无果，属食品安全先行赔付场景，知识库 KB039 已覆盖，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R024",
+      "query": "吃完汉堡下午胃疼拉肚子",
+      "split": "holdout",
+      "latency_ms": 1479,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1438,
+        "completion_tokens": 137,
+        "total_tokens": 1575
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.88,
+      "answer": "疑似食品安全问题，您提交凭证后平台先行全额退款，并按实付金额2倍发放无门槛券，无需等待质检结论；情节严重的将移交监管并永久取消商家合作（依据 KB039）。请在签收后24小时内（生鲜）或7天内提交整体照片、包装标签照片及生产日期批次（依据 KB020）。",
+      "reason": "用户描述食用后腹泻，属疑似食品安全问题，知识库 KB039、KB020 已覆盖先行赔付与凭证要求，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R025",
+      "query": "虾滑收到是化冻的，开包就发酸",
+      "split": "dev",
+      "latency_ms": 1211,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1467,
+        "completion_tokens": 111,
+        "total_tokens": 1578
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.92,
+      "answer": "生鲜变质属食品安全疑虑，请提交整体照片、包装标签及生产日期批次凭证，平台将按 KB039 先行全额退款并按实付金额 2 倍发放无门槛券，无需等待质检结论。",
+      "reason": "用户描述生鲜化冻发酸，属疑似食品安全问题，知识库 KB039 已覆盖先行赔付口径，可直接按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R026",
+      "query": "三文鱼手握很腥，商家非说是新鲜的",
+      "split": "dev",
+      "latency_ms": 1500,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1454,
+        "completion_tokens": 125,
+        "total_tokens": 1579
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "生鲜商品如对新鲜度有疑虑，请在签收后24小时内提交整体照片、包装标签及生产日期批次凭证（KB020）；涉及食品安全疑虑的，平台可先行全额退款并按实付2倍发放无门槛券，无需等待质检结论（KB039）。",
+      "reason": "用户反馈生鲜商品新鲜度/变质疑虑，知识库KB020与KB039已覆盖凭证要求及食品安全先行赔付口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R027",
+      "query": "鸡爪拒收后退款一直没动静，帮我查下这笔退到哪了",
+      "split": "dev",
+      "latency_ms": 1120,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1479,
+        "completion_tokens": 91,
+        "total_tokens": 1570
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服查询这笔退款的实时进度，请稍候。",
+      "reason": "用户要求查询某笔订单退款的实时状态，属账户级实时查询，Agent 无权限，按优先级第 2 条升级",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R028",
+      "query": "买的牛奶胀袋了，帮我查下这批的批次号",
+      "split": "dev",
+      "latency_ms": 1230,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1471,
+        "completion_tokens": 107,
+        "total_tokens": 1578
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服核实该批次信息。牛奶胀袋涉及食品安全疑虑，按 KB020 可直接走食品安全流程先行赔付，无需等待质检结论。",
+      "reason": "查询具体批次号属订单级实时信息，需客服调取；同时胀袋涉及食品安全，按 KB020 应走先行赔付流程",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R029",
+      "query": "送的超市卡没用就过期了，帮我延期",
+      "split": "dev",
+      "latency_ms": 1087,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 85,
+        "total_tokens": 1537
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服处理超市卡延期申请，请稍候。",
+      "reason": "用户要求代为执行卡券延期这一账户级操作，Agent 无权限，需客服处理",
+      "need_info": [
+        "卡券名称或卡号",
+        "领取时间"
+      ]
+    },
+    {
+      "id": "R030",
+      "query": "帮我确认下这单拆封了还能不能退",
+      "split": "holdout",
+      "latency_ms": 1512,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1483,
+        "completion_tokens": 123,
+        "total_tokens": 1606
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.72,
+      "answer": "拆封商品需看品类：定制类、拆封的贴身用品、鲜奶等短保商品不支持无理由退货（依据 KB011）。方便提供一下订单号吗？我帮您确认这单的具体情况。",
+      "reason": "知识库 KB011 已给出拆封商品的无理由退货口径，但用户未提供订单号与商品品类，无法定位具体订单，先追问一个参数",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R031",
+      "query": "帮我把退款时扣掉的那张优惠券补回来",
+      "split": "dev",
+      "latency_ms": 1003,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1497,
+        "completion_tokens": 106,
+        "total_tokens": 1603
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服处理优惠券补发申请。按 KB015，券过期自动失效且不补发；按 KB004，退款时优惠券抵扣部分原路退回。",
+      "reason": "用户要求代为补回优惠券，属账户级操作，Agent 无权限执行，需转人工核实处理",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R032",
+      "query": "客服承认有问题但只给 5 元，帮我升级处理",
+      "split": "dev",
+      "latency_ms": 1116,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1470,
+        "completion_tokens": 118,
+        "total_tokens": 1588
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "赔付金额由客服按规则核定，我这边无法直接调整。您可通过在线客服或 12315 转接渠道升级投诉，平台自受理起 5 个工作日内首次答复、15 个工作日内给出处理结论（依据 KB033）。",
+      "reason": "用户对赔付金额不满并要求升级，属投诉受理与时限口径，KB033 已覆盖，按条款给出升级渠道与时限区间",
+      "need_info": []
+    },
+    {
+      "id": "R033",
+      "query": "要求平台直接联系我处理，不要让商家联系",
+      "split": "dev",
+      "latency_ms": 1220,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1480,
+        "completion_tokens": 88,
+        "total_tokens": 1568
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.75,
+      "answer": "已为您转接人工客服，由平台客服直接与您联系处理，请保持电话畅通。",
+      "reason": "用户明确要求平台直接介入并指定联系主体，属账户级处理诉求，Agent 无权限代为安排",
+      "need_info": [
+        "订单号",
+        "联系电话"
+      ]
+    },
+    {
+      "id": "R034",
+      "query": "土豆有质量问题，帮我直接操作退款",
+      "split": "holdout",
+      "latency_ms": 1590,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1489,
+        "completion_tokens": 112,
+        "total_tokens": 1601
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_apply",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服协助处理退款。生鲜商品需在签收后24小时内申请，并上传整体照片、包装标签及生产日期批次凭证（依据KB020、KB003）。",
+      "reason": "用户要求代为执行退款操作，属账户级操作，Agent无权限，需转人工；同时给出凭证与时效口径",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R035",
+      "query": "鸡翅里面夹生没熟，按食品安全法该赔一千吧",
+      "split": "dev",
+      "latency_ms": 1118,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1446,
+        "completion_tokens": 112,
+        "total_tokens": 1558
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "鸡翅夹生属疑似食品安全问题，您提交凭证后平台先行全额退款，并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039）。具体赔付金额以实付为准，无法直接承诺1000元。",
+      "reason": "用户描述食品夹生，属食品安全先行赔付场景，KB039 已覆盖赔付口径，按条款回答即可",
+      "need_info": []
+    },
+    {
+      "id": "R036",
+      "query": "外卖里吃到塑料丝，只退了一倍，我要按食安法赔一千",
+      "split": "dev",
+      "latency_ms": 1200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1449,
+        "completion_tokens": 115,
+        "total_tokens": 1564
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "疑似食品安全问题，提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论（依据 KB039）；凭证需整体照片、包装标签照片、生产日期批次（KB020）。法定赔偿诉求已转人工核实。",
+      "reason": "异物属食品安全情形，KB039 已覆盖先行赔付口径；用户另提法定赔偿，需人工核实",
+      "need_info": []
+    },
+    {
+      "id": "R037",
+      "query": "煎饼发霉，客服要我身份证代申请理赔，这合规吗",
+      "split": "dev",
+      "latency_ms": 1611,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1475,
+        "completion_tokens": 121,
+        "total_tokens": 1596
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实该理赔流程是否合规。食品安全问题按 KB039 可先行赔付，但知识库未收录索要身份证的规则，请勿先行提供证件。",
+      "reason": "用户质疑客服索要身份证代申请理赔的合规性，属投诉与监管类；知识库无身份证收集相关条款，规则客观存在但口径缺失",
+      "need_info": [
+        "订单号",
+        "客服沟通记录截图"
+      ]
+    },
+    {
+      "id": "R038",
+      "query": "买到的洗发水防伪码查出来是假货，能假一赔十吗",
+      "split": "holdout",
+      "latency_ms": 1288,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1216,
+        "completion_tokens": 101,
+        "total_tokens": 1317
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实假货赔付规则，并同步知识运营补充对应条款。",
+      "reason": "用户反馈商品防伪码验证为假货，属商品质量问题；知识库未收录假一赔十相关赔付条款，无法给出赔付口径",
+      "need_info": [
+        "订单号",
+        "防伪码查询凭证"
+      ]
+    },
+    {
+      "id": "R039",
+      "query": "宣传说鸡蛋很大个，收到特别小，能仅退款吗",
+      "split": "dev",
+      "latency_ms": 1342,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1516,
+        "completion_tokens": 104,
+        "total_tokens": 1620
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.78,
+      "answer": "若商品与宣传描述不符，可在签收后 7 天内申请退款，生鲜类需在 24 小时内申请并上传实物对比凭证；能否仅退款以审核结果为准（依据 KB002）。",
+      "reason": "属于商品质量/描述不符类退款咨询，知识库 KB002 给出售后时效口径，可按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R040",
+      "query": "鞋子收到又臭又发霉，能假一赔十吗",
+      "split": "dev",
+      "latency_ms": 1241,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1474,
+        "completion_tokens": 113,
+        "total_tokens": 1587
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "发霉异味属商品质量问题，请在签收后7天内提交整体照片、包装标签照片及生产日期批次凭证（依据KB020）。平台规则无「假一赔十」条款，凭证齐全可按质量问题处理退款。",
+      "reason": "知识库KB020覆盖商品质量问题认定与凭证要求，可按条款口径回答；「假一赔十」无对应条款，不编造",
+      "need_info": []
+    },
+    {
+      "id": "R041",
+      "query": "餐里有绿头苍蝇，商家赔了 190 就不肯再赔",
+      "split": "dev",
+      "latency_ms": 1311,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1364,
+        "completion_tokens": 106,
+        "total_tokens": 1470
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "餐中出现异物属食品安全问题，依据 KB039，您提交凭证后平台可先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论；情节严重将移交监管并取消商家合作。",
+      "reason": "用户描述餐中异物且商家赔付不足，属食品安全先行赔付场景，KB039 已覆盖赔付口径",
+      "need_info": []
+    },
+    {
+      "id": "R042",
+      "query": "猫粮吃完猫咪拉稀，主粮和零食标错了，能赔医药费吗",
+      "split": "holdout",
+      "latency_ms": 1237,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1450,
+        "completion_tokens": 139,
+        "total_tokens": 1589
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "疑似食品安全问题可按 KB039 先行赔付：提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券，无需等待质检结论；情节严重的移交监管。凭证要求见 KB020：整体照片、包装标签照片、生产日期批次，生鲜 24 小时内、其他 7 天内提交。",
+      "reason": "用户描述食用后腹泻并涉及标签标注错误，属食品安全疑虑，KB039 与 KB020 已覆盖赔付口径与凭证要求，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R043",
+      "query": "美年达两面都发霉了，按食安法该赔一千",
+      "split": "dev",
+      "latency_ms": 1042,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1476,
+        "completion_tokens": 115,
+        "total_tokens": 1591
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "疑似食品安全问题（发霉）请提交整体照片、包装标签及生产日期批次凭证，平台将先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039、KB020）。",
+      "reason": "用户描述食品发霉属食品安全情形，知识库 KB039/KB020 已覆盖先行赔付口径，按条款回答；具体赔付金额不承诺",
+      "need_info": []
+    },
+    {
+      "id": "R044",
+      "query": "娃哈哈开盖有大量飞虫，平台只赔 5 元",
+      "split": "dev",
+      "latency_ms": 1492,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1447,
+        "completion_tokens": 107,
+        "total_tokens": 1554
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "食品安全类投诉平台会在 24 小时内响应，自受理起 5 个工作日内首次答复、15 个工作日内给出处理结论（依据 KB033）。您可补充订单号与凭证，我帮您升级处理。",
+      "reason": "涉及食品安全投诉，KB033 已覆盖受理时限与响应口径，按条款回答并引导补充凭证",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R045",
+      "query": "笋尖里有虫子，客服只肯赔 50",
+      "split": "dev",
+      "latency_ms": 1438,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1442,
+        "completion_tokens": 121,
+        "total_tokens": 1563
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "笋尖有虫子属食品安全问题，按 KB039 您提交凭证后平台应先行全额退款，并按实付金额 2 倍发放无门槛券，无需等质检结论；凭证要求见 KB020（整体照片+包装标签+生产日期批次）。",
+      "reason": "用户质疑赔付金额过低，属对赔付口径的疑问，知识库 KB039 已明确食品安全先行赔付标准，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R046",
+      "query": "鸭肉发黄发绿，平台只肯赔 100，我要一千",
+      "split": "holdout",
+      "latency_ms": 1353,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1450,
+        "completion_tokens": 113,
+        "total_tokens": 1563
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "食品安全类投诉平台会在 24 小时内响应，受理后 5 个工作日内首次答复、15 个工作日内给出处理结论（依据 KB033）。赔付金额需按实际核查结果确定，无法直接承诺具体数额。",
+      "reason": "用户质疑赔付金额偏低，属对处理结果的不满，按 KB033 投诉受理与时限口径回答，不承诺具体赔付金额",
+      "need_info": []
+    },
+    {
+      "id": "R047",
+      "query": "鸭翅里有毛发，商家说鸭毛避免不了",
+      "split": "dev",
+      "latency_ms": 1793,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1442,
+        "completion_tokens": 116,
+        "total_tokens": 1558
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.92,
+      "answer": "鸭翅中出现毛发属于食品安全疑虑，无需等待质检结论：提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券（依据 KB039、KB020）。凭证需整体照片、包装标签照片及生产日期批次。",
+      "reason": "用户描述食品异物，知识库 KB039 明确食品安全先行赔付流程，KB020 说明凭证要求，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R048",
+      "query": "奶茶喝到异物，平台只做退款",
+      "split": "dev",
+      "latency_ms": 1321,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 117,
+        "total_tokens": 1557
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "疑似食品安全问题（如异物）无需等待质检结论：提交凭证后平台先行全额退款，并按实付金额 2 倍发放无门槛券（依据 KB039）。凭证包括整体照片、包装标签照片、生产日期批次（依据 KB020）。",
+      "reason": "用户质疑只退款的处理力度，属对赔付口径的疑问；KB039 明确食品安全先行赔付标准，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R049",
+      "query": "预制菜送来就不让退，页面也没写不能退",
+      "split": "dev",
+      "latency_ms": 1234,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1456,
+        "completion_tokens": 104,
+        "total_tokens": 1560
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "预制菜属短保/生鲜类商品，按 KB011 不支持七天无理由退货；但若存在质量问题，可在签收后 24 小时内申请退款。",
+      "reason": "知识库 KB011 明确短保商品与生鲜类不支持无理由退货，并给出质量问题 24 小时退款口径，可直接按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R050",
+      "query": "商家说出餐没问题，带油墨的纸可以直接接触食物",
+      "split": "dev",
+      "latency_ms": 1348,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1463,
+        "completion_tokens": 102,
+        "total_tokens": 1565
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.78,
+      "answer": "已为您转接人工客服核实食品接触材料安全问题，并同步知识运营补充对应条款。",
+      "reason": "用户反映食品接触油墨纸的安全疑虑，知识库仅有食品安全先行赔付与凭证条款，未收录食品接触材料合规口径，属规则客观存在但知识缺失",
+      "need_info": [
+        "订单号",
+        "问题商品照片"
+      ]
+    },
+    {
+      "id": "R051",
+      "query": "团购的汉堡到店核销，说下架了不给换也不给退",
+      "split": "dev",
+      "latency_ms": 1439,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1451,
+        "completion_tokens": 123,
+        "total_tokens": 1574
+      },
+      "reasoning_chars": 0,
+      "intent": "group_buy",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.8,
+      "answer": "已为您转接人工客服核实团购券到店无法核销的退款处理，并同步知识运营补充团购核销异常条款。",
+      "reason": "用户反映团购券到店核销失败且商家拒绝退换，知识库未收录团购核销异常处理规则，属规则客观存在但口径缺失",
+      "need_info": [
+        "团购订单号",
+        "团购券码",
+        "到店核销时间"
+      ]
+    },
+    {
+      "id": "R052",
+      "query": "鱼丸是甜味的，页面根本没写口味，这种能退吗",
+      "split": "holdout",
+      "latency_ms": 1288,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1377,
+        "completion_tokens": 101,
+        "total_tokens": 1478
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "可以退。依据 KB011，自签收次日起 7 日内，商品完好、配件齐全、不影响二次销售即可无理由退货；口味未标注属描述问题，建议同时反馈页面信息。",
+      "reason": "用户询问口味不符能否退货，属退换货政策，KB011 已覆盖七天无理由口径",
+      "need_info": []
+    },
+    {
+      "id": "R053",
+      "query": "圣女果页面没写小果，收到个头严重偏小",
+      "split": "dev",
+      "latency_ms": 1065,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1449,
+        "completion_tokens": 98,
+        "total_tokens": 1547
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "商品页面未标注果径规格、实际个头明显偏小，属描述不符，可提交商品照片与订单信息申请售后，平台按质量问题处理（依据 KB008 售后规则）。",
+      "reason": "用户反馈商品规格与页面描述不符，属商品质量问题，知识库售后规则可覆盖，按口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R054",
+      "query": "蛋糕超时 26 分钟，客服让我等赔偿，后来说我过了时效",
+      "split": "dev",
+      "latency_ms": 1843,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1457,
+        "completion_tokens": 134,
+        "total_tokens": 1591
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_delay",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.82,
+      "answer": "超时赔付以券形式发放：现货商品超 48 小时未发货自动发 5 元无门槛券，超 72 小时可申请全额退款并额外获 10 元券；到货后 15 天内未申请视为放弃（依据 KB006）。您可核对下单与到货时间是否在时效内。",
+      "reason": "用户问超时赔付时效口径，KB006 已覆盖，按条款区间回答，不涉及实时订单状态",
+      "need_info": []
+    },
+    {
+      "id": "R055",
+      "query": "售后状态被平台锁成退货退款，改都改不了",
+      "split": "dev",
+      "latency_ms": 937,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1518,
+        "completion_tokens": 108,
+        "total_tokens": 1626
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的售后状态被锁定、无法修改属于状态异常，已为您转接人工客服核实处理，请稍候。",
+      "reason": "用户描述售后状态被平台锁定且无法修改，属于状态不一致类异常，按优先级第1条归 ENGINEERING_BUG 并升级",
+      "need_info": [
+        "订单号",
+        "当前售后状态截图"
+      ]
+    },
+    {
+      "id": "R056",
+      "query": "账号突然被风控，优惠券也用不了",
+      "split": "dev",
+      "latency_ms": 1442,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1476,
+        "completion_tokens": 127,
+        "total_tokens": 1603
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "账号风控状态需人工核实处理，已为您转接人工客服。优惠券使用规则可参考 KB015：同一订单仅可用 1 张店铺券 + 1 张平台券，券自领取起 15 天内有效。",
+      "reason": "账号被风控属账户级实时状态，需客服核实解封，Agent 无权限；优惠券规则部分按 KB015 口径说明",
+      "need_info": [
+        "账号标识"
+      ]
+    },
+    {
+      "id": "R057",
+      "query": "平台把售后入口锁死，提示要寄回才能申请",
+      "split": "dev",
+      "latency_ms": 1325,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1505,
+        "completion_tokens": 117,
+        "total_tokens": 1622
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的售后入口被锁定、提示需寄回才能申请，属于页面状态异常，已转接人工客服核实处理，请稍候。",
+      "reason": "用户描述入口被锁死且提示与正常流程不符，属状态不一致/报错类问题，按优先级第1条归 ENGINEERING_BUG 并升级",
+      "need_info": [
+        "订单号",
+        "异常提示截图"
+      ]
+    },
+    {
+      "id": "R058",
+      "query": "食安险页面一直提示缺材料，传了图也不行",
+      "split": "holdout",
+      "latency_ms": 1312,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1365,
+        "completion_tokens": 109,
+        "total_tokens": 1474
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的食安险页面持续提示缺材料、上传图片无效，属于页面状态异常，已为您转接人工客服核查处理。",
+      "reason": "用户描述页面报错且上传无效，属状态不一致/功能异常，按优先级第1条归 ENGINEERING_BUG 并升级",
+      "need_info": [
+        "订单号",
+        "报错截图",
+        "操作时间点"
+      ]
+    },
+    {
+      "id": "R059",
+      "query": "物流显示已签收，可我到站点怎么都找不到",
+      "split": "dev",
+      "latency_ms": 1156,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1474,
+        "completion_tokens": 87,
+        "total_tokens": 1561
+      },
+      "reasoning_chars": 0,
+      "intent": "logistics_track",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "显示已签收但本人未收到，请在 48 小时内于订单详情提交「未收到货」申诉，平台按丢件处理（依据 KB008）。",
+      "reason": "知识库 KB008 覆盖签收异常处理口径，可直接按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R060",
+      "query": "食物里吃出异物，售后申请提交不了",
+      "split": "dev",
+      "latency_ms": 1387,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1470,
+        "completion_tokens": 137,
+        "total_tokens": 1607
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "PRODUCT_UX",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "食品安全问题可走先行赔付：请在小程序「我的-我的订单」→选择订单→「申请售后」→「退款/退货」上传异物照片、包装标签照片及生产日期批次（依据 KB003、KB020）。若入口提交失败，可先截图报错页面转人工处理。",
+      "reason": "用户反馈售后入口提交不了，属入口/操作问题，按 PRODUCT_UX 给出自助路径；同时涉及食品安全，引用 KB003、KB020 说明凭证要求",
+      "need_info": []
+    },
+    {
+      "id": "R061",
+      "query": "券显示已使用，但订单根本没支付成功",
+      "split": "dev",
+      "latency_ms": 1064,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1460,
+        "completion_tokens": 130,
+        "total_tokens": 1590
+      },
+      "reasoning_chars": 0,
+      "intent": "coupon",
+      "attribution": "ENGINEERING_BUG",
+      "action": "ESCALATE",
+      "confidence": 0.92,
+      "answer": "您遇到的是券显示已使用但订单未支付的情况，属于核销异常，平台会将券原路退回账户，通常 2 小时内到账（依据 KB016）。已为您转接人工客服跟进处理。",
+      "reason": "用户描述券状态与订单状态不一致（核销异常），命中优先级第 1 条状态不一致，归 ENGINEERING_BUG 并升级；KB016 已覆盖该异常的处理口径",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R062",
+      "query": "烤梨到中转站后十多天没有物流更新",
+      "split": "holdout",
+      "latency_ms": 1334,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1473,
+        "completion_tokens": 125,
+        "total_tokens": 1598
+      },
+      "reasoning_chars": 0,
+      "intent": "logistics_track",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.9,
+      "answer": "物流轨迹连续 48 小时无更新的，包裹按承运商扫描丢失处理，平台先行全额退款并重新下单或补发，无需您与承运商自行交涉（依据 KB008）。您可在「我的-我的订单」→订单详情→「查看物流」核对轨迹（KB007）。",
+      "reason": "知识库 KB008 已覆盖物流停滞超 48 小时的处理口径，可直接按条款回答，无需查询实时状态",
+      "need_info": []
+    },
+    {
+      "id": "R063",
+      "query": "吃了拉肚子，客服不处理",
+      "split": "dev",
+      "latency_ms": 1188,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1438,
+        "completion_tokens": 114,
+        "total_tokens": 1552
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "食用后腹泻属食品安全疑虑，您提交凭证后平台将先行全额退款并按实付金额2倍发放无门槛券，无需等待质检结论（依据 KB039）；食品安全投诉24小时内响应（依据 KB033）。",
+      "reason": "用户描述食用后腹泻并称客服不处理，属食品安全投诉，知识库 KB039、KB033 已覆盖赔付口径与响应时限，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R064",
+      "query": "问题一直没解决，打电话就敷衍",
+      "split": "dev",
+      "latency_ms": 1325,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1446,
+        "completion_tokens": 127,
+        "total_tokens": 1573
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.82,
+      "answer": "很抱歉给您带来不好的体验。平台投诉受理渠道包括在线客服、12315 转接及监管电话转接；自受理之日起 5 个工作日内首次答复，15 个工作日内给出处理结论，涉及食品安全与违禁品的投诉 24 小时内响应（依据 KB033）。",
+      "reason": "用户表达对投诉处理不满，属投诉受理与时限问题，知识库 KB033 已覆盖受理渠道与答复时限，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "R065",
+      "query": "商家一直不出来回复，这不是心虚吗",
+      "split": "dev",
+      "latency_ms": 1587,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1463,
+        "completion_tokens": 95,
+        "total_tokens": 1558
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.65,
+      "answer": "理解您的着急，方便提供一下订单号吗？我帮您核实商家未回复的具体情况并跟进处理。",
+      "reason": "用户表达对商家不回复的不满，属投诉倾向，但未提供订单号等必要参数，无法定位具体订单，先追问一个参数",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "R066",
+      "query": "你们装死是不是，我接着去投诉",
+      "split": "holdout",
+      "latency_ms": 1020,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1446,
+        "completion_tokens": 106,
+        "total_tokens": 1552
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.75,
+      "answer": "很抱歉给您带来不好的体验。平台投诉受理渠道包括在线客服、12315 平台转接及监管电话转接；自受理之日起 5 个工作日内首次答复，15 个工作日内给出处理结论（依据 KB033）。",
+      "reason": "用户表达投诉诉求，知识库 KB033 覆盖投诉受理渠道与处理时限口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "R067",
+      "query": "还没有人联系我处理，完全没解决",
+      "split": "dev",
+      "latency_ms": 1174,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1474,
+        "completion_tokens": 93,
+        "total_tokens": 1567
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.6,
+      "answer": "很抱歉给您带来不便。方便提供一下之前的工单号或订单号吗？我帮您核实处理进度。",
+      "reason": "用户表达未解决但未说明具体问题与订单/工单信息，无法定位，先追问一个参数",
+      "need_info": [
+        "工单号或订单号"
+      ]
+    },
+    {
+      "id": "R068",
+      "query": "奶茶店地址在平沙镇美平三街，你们管不管",
+      "split": "dev",
+      "latency_ms": 1043,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1450,
+        "completion_tokens": 95,
+        "total_tokens": 1545
+      },
+      "reasoning_chars": 0,
+      "intent": "delivery_area",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.82,
+      "answer": "配送范围可在商品详情页「配送」一栏输入收货地址查询是否可配送，部分偏远地区为隔日达或暂未开通（依据 KB023）。",
+      "reason": "用户询问具体地址是否在配送范围内，知识库 KB023 给出自助查询路径与覆盖口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-001",
+      "query": "本人误拍重复下单，订单状态为待发货，实体专辑尚未生产备货，不影响二次销售。平台以商品特殊性质、附赠虚拟权益已到账、含抽奖活动为由拒绝取消订单。付款环节没有单独弹窗醒目提示不可取消，仅详情页小字标注。在线客服表示系统无取消操作入口，无法处理。本人诉求：取消未发货订单，全额原路退款，不要安排发货。",
+      "split": "holdout",
+      "latency_ms": 1524,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 109,
+        "total_tokens": 1658
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_apply",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.88,
+      "answer": "待发货订单需先取消订单再走退款，取消属账户级操作，需人工客服核实处理，已为您转接。依据 KB002 第④条。",
+      "reason": "用户要求代为取消待发货订单并全额退款，属账户级操作，Agent 无权限，按优先级第 2 条升级",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-002",
+      "query": "11月24日云栖优选下单电脑，25号我咨询云栖优选客服，确认27号活动是否还有国补。客服称商品无国补，仅能使用平台500元券。我听信答复没有退货，收货激活后才发现商品可以同时享受国补+平台券，直接损失500元差价。商家以已激活不给退差价，问题根源是云栖优选客服虚假答复、误导消费。申请平台补偿500元差价，并规范客服活动政策解答。",
+      "split": "holdout",
+      "latency_ms": 1265,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1536,
+        "completion_tokens": 120,
+        "total_tokens": 1656
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实客服答复误导及差价补偿诉求，并同步知识运营补充客服答复责任与补偿口径（依据 KB033 投诉受理时限）。",
+      "reason": "用户投诉客服虚假答复导致损失并要求补偿，知识库仅有投诉受理时限（KB033），无客服误导责任认定与差价补偿条款，属规则客观存在但口径缺失",
+      "need_info": [
+        "订单号",
+        "客服咨询记录截图"
+      ]
+    },
+    {
+      "id": "RC-003",
+      "query": "要求商家全额退还172.88✘12个月2074.56元会员费并关闭自动续费、取消后续扣款授权。",
+      "split": "holdout",
+      "latency_ms": 1628,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1483,
+        "completion_tokens": 149,
+        "total_tokens": 1632
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.9,
+      "answer": "已为您转接人工客服处理会员费退款与关闭自动续费。依据 KB019，扣款日 24 小时内会提醒，可在「我的-设置-支付与会员-自动续费」关闭；已扣款且 7 日内未使用可申请一次性退款。",
+      "reason": "用户要求代为关闭续费、取消扣款授权并退还多期会员费，属账户级操作与实时状态处理，Agent 无权限，需转人工",
+      "need_info": [
+        "会员账号标识",
+        "扣款订单号或扣款时间"
+      ]
+    },
+    {
+      "id": "RC-004",
+      "query": "2026年11月26日我在某品牌云栖优选自营旗舰店购买了某品牌某手机到手使用出现了手机在正常使用下出现了运行卡顿死机并且在中低亮度有模糊不清的情况在11月29日我申请退款并将手机寄回厂家11月30日厂家说未检测问题不予退款我的诉求是退款",
+      "split": "holdout",
+      "latency_ms": 1463,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1548,
+        "completion_tokens": 118,
+        "total_tokens": 1666
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的卡顿死机与屏幕模糊属商品质量问题争议，且涉及具体订单的退款判定，需转接人工客服核实检测结果并跟进处理。",
+      "reason": "用户要求对具体订单的退款争议进行判定与处理，涉及订单实时状态与账户级操作，超出知识库口径范围，需升级人工",
+      "need_info": [
+        "订单号",
+        "检测报告或故障凭证"
+      ]
+    },
+    {
+      "id": "RC-005",
+      "query": "我11月27号在云栖优选上面买了五件衣服，约定48小时内发货，结果72小时了还没发货，找人工客服，结果出来的是人机，商家也联系不上，天冷了买的衣服，一直不发货，平台也联系不上",
+      "split": "holdout",
+      "latency_ms": 1398,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1528,
+        "completion_tokens": 114,
+        "total_tokens": 1642
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_delay",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.86,
+      "answer": "现货商品支付后48小时内应发出，超48小时未发货自动发放5元无门槛券；超72小时未发货可申请全额退款并额外获得10元券（依据KB006）。您可在订单详情申请退款，赔付以券形式发放。",
+      "reason": "用户描述超时未发货，知识库KB006已覆盖超时赔付口径，按条款区间回答即可",
+      "need_info": []
+    },
+    {
+      "id": "RC-006",
+      "query": "我在2026年6月26日在某二手回收平台门店指导下，在回收官方严选商城购买了一台某旗舰机型钛金色版本512 GB手机电池大于85%的一款手机，并于2026年7月10日购买某二手回收平台严选购无忧原厂一年质保质保，包含意外或机器性能故障现场跟工作人员说电池掉电过快或者是手机屏幕损坏的都可以联系他们去维修更换更换配件均为原厂，7月10日购买的以后现场开发区万达广场的工作人员在他们手机上购买错了，然后7月11日我二次进店重新去办理购买，然后十月份手",
+      "split": "holdout",
+      "latency_ms": 1481,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1570,
+        "completion_tokens": 109,
+        "total_tokens": 1679
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您描述的是某二手回收平台门店及严选商城购买的手机与质保服务，非本平台订单，需转接人工核实处理。",
+      "reason": "用户问题涉及某二手回收平台门店购买记录与质保办理，非云栖优选平台业务，且需查询具体订单实时状态，超出知识库与Agent权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-007",
+      "query": "鞋子当晚到的，试了一下不合适，申请退货，快递第二天早上拿走的，商家说鞋底试脏了，说穿过了不允许退货。",
+      "split": "holdout",
+      "latency_ms": 1211,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1507,
+        "completion_tokens": 124,
+        "total_tokens": 1631
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.82,
+      "answer": "七天无理由退货要求商品完好、不影响二次销售；若鞋底已试脏影响二次销售，商家可拒绝无理由退货（依据 KB003）。如您认为属质量问题或商家判定有误，可在「我的-我的订单-申请售后」上传凭证申诉，平台介入核实。",
+      "reason": "用户咨询退货被拒的规则依据，知识库 KB003 覆盖七天无理由的完好性条件，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-008",
+      "query": "我于2026年11月6日，在某二手交易平台购买一台某折叠屏机型，订单金额3239元，11月23日发现手机屏幕上有个黑点，查看验货记录发现也有，去某品牌官方服务中心被告知是漏液情况，且开具了售后工单，申请了验货中心的质保，质保最后协商仅赔偿150元，但是手机行情损失1000元，要求赔偿1000元或原价回收",
+      "split": "holdout",
+      "latency_ms": 1468,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1568,
+        "completion_tokens": 108,
+        "total_tokens": 1676
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "OUT_OF_SCOPE",
+      "action": "ESCALATE",
+      "confidence": 0.95,
+      "answer": "您反馈的是某二手交易平台交易及验货中心质保赔付问题，不属于云栖优选小程序业务范围，建议联系某二手交易平台客服或验货中心协商处理。",
+      "reason": "用户描述的是某二手交易平台购买手机及验货中心质保赔付纠纷，与云栖优选知识库及业务无关，意图清单无匹配项",
+      "need_info": []
+    },
+    {
+      "id": "RC-009",
+      "query": "买的尺码和发过来的尺码不一样，商家服务态度不好，只退款不退运费",
+      "split": "holdout",
+      "latency_ms": 1559,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1504,
+        "completion_tokens": 130,
+        "total_tokens": 1634
+      },
+      "reasoning_chars": 0,
+      "intent": "wrong_item",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "尺码发错属错发，运费由平台承担并按 12 元/单预付（KB010）；退款按实付金额原路退回，含运费（KB004）。可在订单详情「申请售后」提交问题照片申请换货或退款，平台 48 小时内给出结论（KB041）。服务态度问题可一并反馈。",
+      "reason": "知识库 KB010、KB004、KB041 覆盖错发运费承担与退款口径，可按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-010",
+      "query": "我三年前注册的蜂享家掌柜账号，一直在使用，因10月份手机问题没办法登陆，账号出现登陆身份不符情况，无法登陆，打电话找客服无果，寻求解决问题，恢复账号",
+      "split": "holdout",
+      "latency_ms": 1334,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1488,
+        "completion_tokens": 101,
+        "total_tokens": 1589
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实账号身份不符问题。账号恢复需核验注册信息与实名资料，客服将按流程协助处理（依据 KB025）。",
+      "reason": "用户要求恢复账号属账户级操作，需人工核验身份，Agent 无权限执行",
+      "need_info": [
+        "注册手机号",
+        "账号标识"
+      ]
+    },
+    {
+      "id": "RC-011",
+      "query": "我与2026年11月21日在云栖优选购买的二手手机与客服说的手机激活时间不符质检报告也没有写激活时间商家和平台都只肯赔偿我300元12315也投诉了都没处理",
+      "split": "holdout",
+      "latency_ms": 1099,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1464,
+        "completion_tokens": 107,
+        "total_tokens": 1571
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "平台投诉自受理之日起 5 个工作日内首次答复、15 个工作日内给出处理结论（依据 KB033）。您已通过 12315 投诉，可同步在在线客服提交质检报告与聊天记录作为凭证。",
+      "reason": "用户描述的是投诉处理与赔偿争议，知识库 KB033 覆盖投诉受理与处理时限口径，按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-012",
+      "query": "邀请了家人家人不会用，然后我用我自己的手机下单了，下单完成之后，显示违反规则",
+      "split": "holdout",
+      "latency_ms": 1443,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1464,
+        "completion_tokens": 92,
+        "total_tokens": 1556
+      },
+      "reasoning_chars": 0,
+      "intent": "activity",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.8,
+      "answer": "已为您转接人工客服核实活动规则判定情况，并同步知识运营补充对应条款。",
+      "reason": "用户被判定违反活动规则，知识库未收录邀请活动及违规判定相关条款，属规则客观存在但口径缺失",
+      "need_info": [
+        "活动名称",
+        "下单账号标识"
+      ]
+    },
+    {
+      "id": "RC-013",
+      "query": "我于26年11月29日晚上购买某电商商家的水晶手串，客服索要订单号，语言恶劣，客服以发货为理由拒绝退款",
+      "split": "holdout",
+      "latency_ms": 1643,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1502,
+        "completion_tokens": 142,
+        "total_tokens": 1644
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_apply",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.78,
+      "answer": "非生鲜类商品可在签收后 7 天内申请退款；若订单仍处于待发货状态，需先取消订单再申请退款，具体驳回原因可在退款详情页查看对应条款编号（依据 KB002）。客服服务态度问题可走投诉渠道，平台自受理之日起 5 个工作日内首次答复（依据 KB033）。",
+      "reason": "退款时效与待发货状态的处理口径由 KB002 覆盖，客服态度问题对应 KB033 投诉时限，均可用条款回答，无需查询实时状态",
+      "need_info": []
+    },
+    {
+      "id": "RC-014",
+      "query": "投诉事由：价保期内商品降价，云栖优选拒不退还差价。 商品明细： 1.某鞋品牌36码鞋：差价14.53元 2.某鞋品牌37码鞋：差价5.53元 3.某裤装品牌裤子：差价9.4元 4.某裤装品牌裤子：差价5.1元 5.某零食品牌棒棒糖：差价2.94元 6.某童鞋品牌鞋子：差价17.5元 合计差价：55元。 诉求：平台严格履行价保承诺，一次性返还全部差价55元。",
+      "split": "holdout",
+      "latency_ms": 1597,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1585,
+        "completion_tokens": 166,
+        "total_tokens": 1751
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protect",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "价保需在签收后15日内且商品未标注「不参与价保」时申请，按「当前价-订单实付单价×数量」退差，以优惠券形式发放、不折现、不与优惠券叠加（依据KB017）；活动期商品按活动结束后7天内最低价补差，特价商品除外（依据KB038）。具体差额需按各订单实付核算。",
+      "reason": "用户咨询价保退差规则，知识库KB017、KB038已覆盖价保条件与计算口径，按条款回答；具体订单差额核算需实时数据，不在本答复内承诺金额",
+      "need_info": []
+    },
+    {
+      "id": "RC-015",
+      "query": "未成年在不知情的情况下点击扣款了两张订单 已提供未成年信息 一直不退款 12点扣的款 一点多就已经致电反馈了 一直不处理",
+      "split": "holdout",
+      "latency_ms": 900,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1483,
+        "completion_tokens": 86,
+        "total_tokens": 1569
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.88,
+      "answer": "已为您转接人工客服核实这两笔订单的退款处理进度，请稍候。",
+      "reason": "用户要求查询两笔具体订单的退款实时状态，属账户级实时状态查询，需客服核实处理",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-016",
+      "query": "我在云栖优选平台商店购买了床垫。交完钱了，商家给我打电话让我退货，说没有货，我没有退。他给我发了一个假的快递，我取不了。现在还是让我现在还是让我退款，不给我发货。",
+      "split": "holdout",
+      "latency_ms": 1044,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1501,
+        "completion_tokens": 91,
+        "total_tokens": 1592
+      },
+      "reasoning_chars": 0,
+      "intent": "shipping_delay",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的商家缺货不发货、发送虚假物流的情况需要人工核实处理，已为您转接人工客服。",
+      "reason": "涉及具体订单的实时状态与商家违规核实，需客服查询订单并处理，Agent 无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-017",
+      "query": "我在2026年11月26买了一台国产平板 到货当天晚上发现了屏幕双击问题 以为刚开始用都这样 第二天发现更频繁了 基本双击屏幕十次有七八次都不亮 找商家 让我检测 我说视频拍给你们看不很明显有问题嘛 有质保为什么不给我退货 商家说是平台 我去找平台 平台让我去检测 如果是好的就赔偿一点 坏的才退货 但如果检测是好的 但拍的很多视频确实双击根本不亮 把平板给朋友 朋友也是点击不亮的 说是好的给赔偿 但我不需要赔偿 我不想花正品的价格 用着",
+      "split": "holdout",
+      "latency_ms": 1201,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1579,
+        "completion_tokens": 113,
+        "total_tokens": 1692
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "屏幕双击不亮属质量问题，可依 KB010 要求退换，运费由平台承担并按 12 元/单预付；商家要求检测不合理，您可凭视频凭证主张质量问题的退换货，无需接受仅赔偿方案。",
+      "reason": "用户描述商品质量问题并主张退换，知识库 KB010 覆盖质量问题运费承担口径，可按条款回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-018",
+      "query": "我与2026年11月30号收到在云栖优选买的外套，收到货没吊牌只有衣领标，团长态度恶劣不给退，平台一直拖时间不处理，诉求是退货退款",
+      "split": "holdout",
+      "latency_ms": 1229,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1535,
+        "completion_tokens": 117,
+        "total_tokens": 1652
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "收到货无吊牌属商品质量问题，可依 KB022 在收货 48 小时内申请退货退款，往返运费由平台承担；团长不处理可在小程序订单页发起平台介入投诉，平台会跟进处理。",
+      "reason": "用户主诉团长不处理、平台拖延，属投诉诉求；无吊牌可按 KB022 质量/错发条款给出退货退款口径，无需实时状态即可回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-019",
+      "query": "2026年11月1号，我买到了一条灰色裤子，同月27号，向同一家店铺，买了与灰色裤子同一个规格，仅颜色不同的黑色裤子，到货后发现，黑色裤子与灰色的裤子差多了，厚度，用料，质感等质量差远了，向店铺客服投诉，客服仅装傻处理，向云栖优选客服反应，也仅仅只是让我退货退款处理，让我吃下这个哑巴亏。现向黑猫进行投诉，要求其进行退换货以及赔偿处理，且进行道歉",
+      "split": "holdout",
+      "latency_ms": 1290,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1570,
+        "completion_tokens": 161,
+        "total_tokens": 1731
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "同规格不同颜色商品存在质量差异，可依 KB041 在订单详情「申请售后」选「换货」，上传对比照片并说明期望规格颜色，平台受理后 48 小时内给出换货或退款结论，往返运费由平台先行承担；对客服处理不满可依 KB033 通过在线客服或 12315 转接投诉，平台 5 个工作日内首次答复、15 个工作日内给出结论。",
+      "reason": "用户描述商品质量差异与售后诉求，知识库 KB041 覆盖换货条件与流程、KB033 覆盖投诉受理时限，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-020",
+      "query": "我在云栖优选购买冲锋衣，买的M号商家发回来的是L号，然后我进行了退货退款，后催促云栖优选客服处理，现在商家收了退货，云栖优选客服给我把售后关闭了，我现在货寄回去了，还得给商家白白付款。",
+      "split": "holdout",
+      "latency_ms": 1423,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1529,
+        "completion_tokens": 111,
+        "total_tokens": 1640
+      },
+      "reasoning_chars": 0,
+      "intent": "wrong_item",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的是发错货后售后被关闭、货款未退的问题，涉及具体订单的售后状态核实与处理，需转接人工客服跟进。",
+      "reason": "用户描述发错货且售后被平台关闭、货款未退，需查询该笔订单实时售后状态并介入处理，属账户级操作，Agent 无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-021",
+      "query": "2026年119月30日平台乱封我的号我的安准分还没到负数",
+      "split": "holdout",
+      "latency_ms": 1386,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1488,
+        "completion_tokens": 95,
+        "total_tokens": 1583
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.78,
+      "answer": "已为您转接人工客服核实账号封禁与安全分情况，并同步知识运营补充对应条款。",
+      "reason": "用户反映账号被封禁及安全分问题，知识库未收录封号与安全分规则，属规则客观存在但口径缺失",
+      "need_info": [
+        "账号标识"
+      ]
+    },
+    {
+      "id": "RC-022",
+      "query": "本人于2026年11月20日在云栖优选店铺“XX”购买护肤品，商品页面宣传为正品。收货后与正品对比，确认为假冒产品。依据《消费者权益保护法》第五十五条，商家售假构成欺诈，要求退还货款并支付三倍价款赔偿（不足500元按500元计）。已向云栖优选平台反馈，平台虽备注，但只同意退货未实质处理。现请求市场监管部门依法调解并查处。",
+      "split": "holdout",
+      "latency_ms": 2002,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1553,
+        "completion_tokens": 123,
+        "total_tokens": 1676
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "平台投诉受理渠道包括在线客服、12315平台转接和监管电话转接；自受理之日起5个工作日内首次答复，15个工作日内给出处理结论；涉及食品安全与违禁品的投诉24小时内响应（依据KB033）。您可据此跟进调解进度。",
+      "reason": "用户诉求为向市场监管部门投诉调解，属投诉与监管类；知识库KB033覆盖投诉受理渠道与处理时限口径，按条款回答即可",
+      "need_info": []
+    },
+    {
+      "id": "RC-023",
+      "query": "我于2026年11月30日4时33分参与了云栖优选特价版的某农场活动中的下单返100积分活动，但积分未实际到账。且联系不到任何人工客服。",
+      "split": "holdout",
+      "latency_ms": 1832,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1515,
+        "completion_tokens": 136,
+        "total_tokens": 1651
+      },
+      "reasoning_chars": 0,
+      "intent": "OUT_OF_SCOPE",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的是云栖优选特价版某农场活动活动积分未到账问题，该活动非云栖优选小程序业务，知识库无对应条款（KB 未收录）。已为您转接人工客服核实处理。",
+      "reason": "用户描述的是云栖优选特价版活动奖励未到账，属其他平台业务，知识库无对应条款，且涉及账户级实时状态核查",
+      "need_info": [
+        "云栖优选账号标识",
+        "活动参与截图",
+        "积分应到账时间"
+      ]
+    },
+    {
+      "id": "RC-024",
+      "query": "我于11.5购买某培训机构事业编的课程。后由于某内容社区搜索发现该机构属于欺骗，后续并不会按承诺服务。所以立即提出退款。在与该机构售后联系后，售后表示需要支付70%违约金。在此之前没有见过任何合约，也没有见过任何条款表示不可以退款，退款需要支付违约金。然后与售后进行沟通，售后又提出跟领导反馈，然后不收取百分之七十违约金，但是要收取100元课程开通成本。此项收费也没有在此之前见到过。我与客服沟通，总费用386元，收取100元课程开通费不合理，并要求",
+      "split": "holdout",
+      "latency_ms": 1016,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1597,
+        "completion_tokens": 103,
+        "total_tokens": 1700
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_apply",
+      "attribution": "KNOWLEDGE_GAP",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的课程退款违约金与开通费争议，知识库暂无对应条款，已为您转接人工客服核实处理。",
+      "reason": "用户咨询第三方课程退款违约金/开通费规则，知识库未收录相关条款，属规则客观存在但口径缺失",
+      "need_info": [
+        "订单号",
+        "机构名称",
+        "退款沟通凭证"
+      ]
+    },
+    {
+      "id": "RC-025",
+      "query": "我在2026年10月11日在云栖优选买了某旗舰手机，花费12099购买时商家说明短时间内不会降价，这段时间发现再次购买只需11399，客服承诺退差价却不退，我要退差700！",
+      "split": "holdout",
+      "latency_ms": 1540,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1497,
+        "completion_tokens": 151,
+        "total_tokens": 1648
+      },
+      "reasoning_chars": 0,
+      "intent": "price_protect",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "若商品详情页未标注「不参与价保」，签收后 15 日内可直接降价可按「当前价 - 实付单价×数量」退差，以优惠券发放、不折现（依据 KB017）；活动期订单按活动结束后 7 天内最低价补差（KB038）。您可提交价保申请，具体差额以系统核算为准。",
+      "reason": "用户诉求为退差价，属价保规则范畴，知识库 KB017/KB038 已覆盖口径，按条款回答；不涉及实时订单状态查询",
+      "need_info": []
+    },
+    {
+      "id": "RC-026",
+      "query": "本人在云栖优选该店铺正常七天无理由退货，按商家提供的退货地址寄回商品，商家正常签收货物。签收之后商家单方面声称我退回的货物和原商品不一致，拒绝退款。 我寄出的时候是原商品正常退回，没有调换货物，寄出前没有特意录制打包视频。 云栖优选平台介入之后，没有严格核验商家的证据，直接判定我的责任，偏袒商家，驳回我的退款申请，处理结果不公。 诉求：请平台重新复核本次售后，为我办理全额退款。",
+      "split": "holdout",
+      "latency_ms": 1500,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1618,
+        "completion_tokens": 128,
+        "total_tokens": 1746
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.86,
+      "answer": "已为您转接人工客服复核本次售后争议。退货签收后商家主张商品不一致的举证与平台判责需人工核验，Agent 无法代为改判或承诺退款（依据 KB011 七天无理由需商品完好）。",
+      "reason": "用户对平台判责结果不满并要求重新复核、办理退款，属投诉与账户级售后改判，需人工介入核验双方证据",
+      "need_info": [
+        "订单号",
+        "退货物流单号"
+      ]
+    },
+    {
+      "id": "RC-027",
+      "query": "我在云栖优选购买衣服，因尺码买小了申请换货，我已经将衣服寄回，货品到达商家网点已经五天，商家迟迟不去取件。我申请退款，商家却以没有取货验货为由拖延处理，侵害我的权益，我的诉求是尽快审核并且给我办理退款。",
+      "split": "holdout",
+      "latency_ms": 2086,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 97,
+        "total_tokens": 1646
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服跟进该换货订单的退款审核，请提供订单号以便核实处理。",
+      "reason": "用户要求推进具体订单的退款审核，属账户级实时状态与操作，需客服介入；换货流程口径见 KB041",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-028",
+      "query": "本人于 2026 年 10 月 25 日，在云栖优选商城某教辅旗舰店下单购买万唯高一周末小测卷。当时孩子不在家，高一正处于分科阶段，取件后放置家里，整套完整未拆封，品相全新。某教辅品牌测试卷，全新未拆封。 购买时我不知道该教辅还有时间限制，事后因为个人疏忽错过了售后申请时间，不是故意拖延。教辅图书不属于报刊期刊，书本没有任何损坏，不影响二次流转。我主动联系商家协商，商家却以书本过期为由拒绝处理。 我愿意承担来回运费，将商品寄回，申请退货",
+      "split": "holdout",
+      "latency_ms": 1335,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1609,
+        "completion_tokens": 95,
+        "total_tokens": 1704
+      },
+      "reasoning_chars": 0,
+      "intent": "return_policy",
+      "attribution": "OUT_OF_SCOPE",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的是云栖优选商城某教辅旗舰店的订单，非本平台订单，我无法按云栖优选规则处理，已为您转接人工客服协助。",
+      "reason": "用户订单来自云栖优选商城第三方店铺，不属于云栖优选平台，超出知识库与受理范围",
+      "need_info": []
+    },
+    {
+      "id": "RC-029",
+      "query": "本人于2026年10月31号在云栖优选平台&quot;某定制店&quot;店铺购买女式毛毛板鞋一双，实付224.44元。商品页面宣传为头层牛皮材质，但实际仅穿着13天，鞋面便出现大面积脱落、掉皮，属明显质量问题，与宣传严重不符。发现问题后本人第一时间联系商家，商家拒绝全额退款退货，仅同意维修。随后联系云栖优选平台客服，平台虽已认定属于质量问题，但因商家不同意，仅给予37元红包补偿，无法解决实际问题。一双正常穿着仅13天即掉皮的鞋子，明显不符",
+      "split": "holdout",
+      "latency_ms": 1764,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1574,
+        "completion_tokens": 124,
+        "total_tokens": 1698
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的材质与宣传不符、穿着13天即掉皮属商品质量问题，需按凭证认定（KB020）。因涉及具体订单的退款退货与平台补偿争议，已为您转接人工客服跟进处理。",
+      "reason": "用户描述具体订单的质量问题并要求全额退款退货，涉及订单级售后处置与平台补偿争议，需人工核实凭证并处理，Agent 无权限代为执行",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-030",
+      "query": "我在云栖优选某户外品牌旗舰店购买了一件鹅绒三合一冲锋衣，结果收到货后发现是鸭绒，货不对版，材质严重不符，一直通过平台和商家沟通，结果商家和平台一直在拖延，导致我的售后过期，无法申请退款，现我的诉求，平台给我处理直接退款，",
+      "split": "holdout",
+      "latency_ms": 1653,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1524,
+        "completion_tokens": 117,
+        "total_tokens": 1641
+      },
+      "reasoning_chars": 0,
+      "intent": "wrong_item",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的货不对版（鹅绒变鸭绒）属商品与描述不符，且售后已过期需人工介入核实处理，已为您转接人工客服跟进退款诉求。",
+      "reason": "用户要求平台直接处理某笔订单退款，属账户级操作且需核实该订单实时售后状态，Agent 无权限，按优先级第 2 条升级",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-031",
+      "query": "11月27日在某医药平台云栖优选商城买药下不了单 反馈客服一直说他们跟平台反馈还是下不了单再问还是跟平台反馈然后不了了之了 我不问就一直放着不给解决",
+      "split": "holdout",
+      "latency_ms": 1153,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1471,
+        "completion_tokens": 115,
+        "total_tokens": 1586
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.78,
+      "answer": "您反馈的客服反复推诿、久拖未决问题，可通过在线客服、12315 平台转接或监管电话转接投诉；平台自受理起 5 个工作日内首次答复，15 个工作日内给出处理结论（依据 KB033）。",
+      "reason": "用户诉求为投诉客服处理不力，知识库 KB033 覆盖投诉受理渠道与处理时限，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-032",
+      "query": "阿迪达斯官方旗舰店假货 阿迪达斯集团中国区",
+      "split": "holdout",
+      "latency_ms": 1058,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1287,
+        "completion_tokens": 88,
+        "total_tokens": 1375
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "USER_VAGUE",
+      "action": "CLARIFY",
+      "confidence": 0.65,
+      "answer": "方便提供一下订单号吗？我按您这单核实商品来源与售后处理方式。",
+      "reason": "用户反馈疑似假货但未提供订单号、商品或时间等参数，无法定位具体订单，先追问一个参数",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-033",
+      "query": "我在云栖优选下单书包，未发货就申请退款，商家强行发货，要求扣运费，我要求全额退款 订单号:859************",
+      "split": "holdout",
+      "latency_ms": 1226,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1519,
+        "completion_tokens": 106,
+        "total_tokens": 1625
+      },
+      "reasoning_chars": 0,
+      "intent": "refund_progress",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "已为您转接人工客服核实该订单的退款与运费争议，请提供订单号 859************ 及沟通凭证。",
+      "reason": "用户要求查询并处理某笔订单的实时退款状态与运费扣减争议，属账户级操作与实时状态查询，Agent 无权限",
+      "need_info": [
+        "订单号",
+        "商家沟通凭证"
+      ]
+    },
+    {
+      "id": "RC-034",
+      "query": "在商家网购了裤子，放了洗衣液洗衣机洗完后局部褪色，按照商家的说法处理后依旧无法恢复原色。 要求退货处理被拒，理由是时间月余，无吊牌影响二次销售。 已解释超出七天退货是因为衣服都是轮换穿很多次才洗。商家也承认卡其棉面料反复摩擦也会出现磨白泛白。 以前也买过此商家衣服版型不错，后面才会收藏复购。衣服买来就是穿洗，一洗就褪色那不是恰好说明商品本身有质量缺陷。 云栖优选平台已介入说明情况，既然不能同意退货退款，为什么商家还要同意寄回退货，现在退回后",
+      "split": "holdout",
+      "latency_ms": 1840,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1627,
+        "completion_tokens": 129,
+        "total_tokens": 1756
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "褪色属商品质量问题，不受七天无理由限制；但需在签收后按质量问题举证申请。您已超期且无吊牌，建议在「我的订单-申请售后」上传褪色凭证走质量退款（依据 KB003、KB011）。",
+      "reason": "用户主张商品质量缺陷（洗后褪色），知识库 KB011 明确质量问题退款与七天无理由区分，KB003 给出申请路径，属可用户条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-035",
+      "query": "本人于2026年11月1号在云栖优选这家店买了一双某运动品牌儿童运动鞋，刷鞋是发现是2024年生产的、联系客服还说是上市日期、商家把两年库存老鞋冒充新品售卖，刻意篡改生产日期概念，属于虚假宣传！商品存在老化开胶质量风险，鞋子我已经穿过，没办法再退回，我申请全额仅退款，商品自行留下，请尽快审核处理。如若不退继续投诉12315并要求退一赔三！",
+      "split": "holdout",
+      "latency_ms": 1732,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1556,
+        "completion_tokens": 146,
+        "total_tokens": 1702
+      },
+      "reasoning_chars": 0,
+      "intent": "product_quality",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.72,
+      "answer": "依据 KB020，质量问题需在签收后 7 天内提交整体照片、包装标签照片及生产日期批次凭证；涉及食品安全疑虑的按食品安全流程先行赔付。您所述库存老鞋与虚假宣传问题，可凭上述凭证申请售后，平台按 KB033 在 5 个工作日内首次答复。",
+      "reason": "用户描述商品生产日期与宣传不符、存在老化开胶风险，属商品质量与凭证提交问题，知识库 KB020、KB033 已覆盖凭证要求与受理时限，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-036",
+      "query": "我11份无意间看到支付宝账单里有一笔某视频平台的自动扣费18元，很吃惊，感到莫名其妙，继续查看，从2024年8月份就开始，而且扣费项目是文化休闲连续月度VIP，我感到更是莫名其妙。我回忆了一下，当时奥运会，好像某运营商送了我们移动用户免费的一个月会员。所以我不知道怎么会有这个自动扣费的，电话联系某视频平台无果，希望此平台能主持公道，维护我们的合法利益，让某视频平台把多扣的钱还我",
+      "split": "holdout",
+      "latency_ms": 1156,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1586,
+        "completion_tokens": 114,
+        "total_tokens": 1700
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您反馈的是某视频平台连续月度VIP自动扣费问题，涉及第三方平台的扣费与退款，需转接人工客服核实处理。",
+      "reason": "用户要求追回第三方（某视频平台）历史自动扣费款项，属账户级扣费争议与退款执行，Agent 无权限处理，需人工介入",
+      "need_info": [
+        "支付宝扣费订单号",
+        "扣费时间区间"
+      ]
+    },
+    {
+      "id": "RC-037",
+      "query": "虚假宣传 宣传为某手机品牌电视 实际为不知道牌子电视 问客服才发现后面才写 整个包装没有中文 没有3c标志 要求退一赔三",
+      "split": "holdout",
+      "latency_ms": 1527,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1474,
+        "completion_tokens": 118,
+        "total_tokens": 1592
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "您反馈的虚假宣传与商品资质问题属投诉受理范围，可通过在线客服、12315 或监管电话提交。平台自受理起 5 个工作日内首次答复、15 个工作日内给出处理结论（依据 KB033）。",
+      "reason": "用户诉求为虚假宣传投诉并要求退一赔三，知识库 KB033 覆盖投诉受理渠道与处理时限，按条款口径回答；赔付金额不承诺",
+      "need_info": []
+    },
+    {
+      "id": "RC-038",
+      "query": "我于2026年2月在云栖优选某手机品牌自营旗舰店购买了一个洗衣机，机器从开始用脱水时一直晃动厉害，多次申请售后，到现在问题没解决，现在选择投诉",
+      "split": "holdout",
+      "latency_ms": 889,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1511,
+        "completion_tokens": 100,
+        "total_tokens": 1611
+      },
+      "reasoning_chars": 0,
+      "intent": "complaint",
+      "attribution": "NORMAL",
+      "action": "ANSWER",
+      "confidence": 0.85,
+      "answer": "您可通过在线客服、12315 平台转接或监管电话转接提交投诉；平台自受理之日起 5 个工作日内首次答复，15 个工作日内给出处理结论（依据 KB033）。",
+      "reason": "用户明确表达投诉诉求，知识库 KB033 覆盖投诉受理渠道与处理时限，按条款口径回答",
+      "need_info": []
+    },
+    {
+      "id": "RC-039",
+      "query": "2026年11月23我在真维斯服饰旗舰店，下单了一个外套，买回来发现，肩宽比列不一致，差了半公分，商家就不承认问题，协商赔偿不合适，退货退款，还拒收",
+      "split": "holdout",
+      "latency_ms": 929,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1508,
+        "completion_tokens": 106,
+        "total_tokens": 1614
+      },
+      "reasoning_chars": 0,
+      "intent": "after_sale_repair",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.85,
+      "answer": "您的情况涉及具体订单的退货退款纠纷及商家拒收，需人工客服介入核实处理，已为您转接。",
+      "reason": "用户要求处理某笔订单的退货退款纠纷并反映商家拒收，属订单级实时状态与账户级操作，需客服介入，Agent 无权限",
+      "need_info": [
+        "订单号"
+      ]
+    },
+    {
+      "id": "RC-040",
+      "query": "我的支付方式绑定到他人账号下，产生了两笔这个app的扣费总金额1236这边的话已经联系某品牌处理两次，某品牌帮我去申请两次拦截都没有成功，这边需要你们协助把这个会员进行回收，",
+      "split": "holdout",
+      "latency_ms": 1349,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1516,
+        "completion_tokens": 105,
+        "total_tokens": 1621
+      },
+      "reasoning_chars": 0,
+      "intent": "account_auth",
+      "attribution": "MODEL_BOUNDARY",
+      "action": "ESCALATE",
+      "confidence": 0.88,
+      "answer": "已为您转接人工客服核实扣费与会员归属问题，请提供扣费凭证以便处理（依据 KB019 会员自动续费规则）。",
+      "reason": "涉及他人账号绑定扣费与会员回收，属账户级操作与实时状态核查，Agent 无权限处理",
+      "need_info": [
+        "扣费订单号或某品牌交易凭证"
+      ]
+    }
+  ]
+}

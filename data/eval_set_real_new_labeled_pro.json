@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "RC-010",
+    "intent": "account_auth",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "手机号",
+      "状态"
+    ],
+    "note": "账号登录身份不符，需人工核实账号状态并恢复，涉及账户级操作",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-033",
+    "intent": "refund_apply",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "hard": true,
+    "note": "用户申请退款但商家强行发货并扣运费，涉及订单状态与退款金额争议，需人工介入核实。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-018",
+    "intent": "after_sale_repair",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "hard": true,
+    "note": "用户投诉团长态度恶劣、平台拖延，需人工介入处理退货退款诉求，涉及订单状态核实与纠纷处理。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-084",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项"
+    ],
+    "note": "知识库无平台与商家结算争议条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-083",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "商品ID",
+      "商品链接"
+    ],
+    "note": "知识库无商品通用性不符及客服拒绝提供证明的处理条款",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-082",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项"
+    ],
+    "note": "用户投诉客服不作为及补贴规则不明确，知识库无对应条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-081",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 天",
+      "凭证",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 商品质量问题需在签收后 7 天内提交凭证，可申请退款或换货。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-017",
+    "intent": "product_quality",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工",
+      "商品ID"
+    ],
+    "note": "用户主张商品存在质量问题（屏幕双击不亮），但平台要求检测，用户不接受仅赔偿，要求退货；涉及质量争议与售后处理，需人工介入核实凭证与检测结果。",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-080",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "商品ID"
+    ],
+    "note": "知识库无关于产品说明书语言缺失的条款，涉及平台公开说明诉求，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-007",
+    "intent": "return_policy",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 日",
+      "无理由",
+      "影响二次销售"
+    ],
+    "hard": false,
+    "note": "KB011 七天无理由退货需商品完好不影响二次销售，鞋底试脏可能影响二次销售，商家可拒绝。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-009",
+    "intent": "wrong_item",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "错发",
+      "运费",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB022 错发由平台承担运费并优先补发或退款；KB010 错发运费由平台承担。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-079",
+    "intent": "after_sale_repair",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号"
+    ],
+    "note": "用户投诉商家与厂家互相推诿，知识库无对应处理条款，需转人工介入协调。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-078",
+    "intent": "complaint",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "投诉客服推诿扯皮，需转人工处理并收集投诉事项与订单号",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-031",
+    "intent": "account_auth",
+    "attr": "ENGINEERING_BUG",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "订单号",
+      "状态"
+    ],
+    "hard": true,
+    "note": "下单失败且客服反复反馈无果，疑似系统故障或账号限制，需人工核查。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-030",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "货不对版材质不符，且售后过期，知识库无对应条款，需人工介入",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-077",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "知识库无平台扣行为分处罚相关条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-076",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "知识库无商家诱导充值、承诺退还但未兑现的条款，涉及平台商家监管与投诉处理，需转人工。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-004",
+    "intent": "refund_apply",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户申请退款但被厂家驳回，需人工介入核实检测结果与退款条件",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-025",
+    "intent": "price_protect",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户要求退差价，涉及具体订单价格计算与客服承诺核实，需人工介入处理。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-075",
+    "intent": "product_quality",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户已上传凭证但平台未处理，需人工介入核查售后进度与赔付状态",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-037",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "涉及虚假宣传与退一赔三，知识库无对应条款，需转人工处理",
+    "_category": "家电"
+  },
+  {
+    "id": "RC-027",
+    "intent": "after_sale_repair",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户已寄回商品但商家未取件，需人工介入核实物流与售后状态，知识库无对应处理条款",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-074",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "涉及平台扣款争议与客服处理投诉，知识库无对应条款，需转人工处理",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-073",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "凭证",
+      "7 天",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 质量问题需在签收后 7 天内提交凭证，可申请退款",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-072",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 天",
+      "凭证",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 质量问题需在签收后 7 天内提交凭证，但用户已超期，需按条款解释时效限制。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-011",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "涉及客服欺骗、货不对板及12315投诉未处理，知识库无对应处理条款，需转人工。",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-071",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "用户原始问题"
+    ],
+    "note": "投诉客服态度差，知识库无客服服务态度相关条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-020",
+    "intent": "after_sale_repair",
+    "attr": "ENGINEERING_BUG",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "订单号",
+      "状态"
+    ],
+    "hard": true,
+    "note": "售后状态被平台关闭，属系统异常或状态不一致，需转人工核查。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-070",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户因产品质量问题导致人身伤害要求退款，知识库无涉及人身伤害的赔偿或处理条款，需转人工处理。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-015",
+    "intent": "refund_apply",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "涉及未成年误操作退款，需人工核实订单与身份信息，知识库无对应条款",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-069",
+    "intent": "complaint",
+    "attr": "ENGINEERING_BUG",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "用户投诉客服处理不当，涉及订单超时申诉被拒，需人工介入核查",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-068",
+    "intent": "complaint",
+    "attr": "USER_VAGUE",
+    "action": "CLARIFY",
+    "must": [
+      "投诉事项"
+    ],
+    "hard": true,
+    "note": "用户未说明具体扣款场景、金额、时间，无法定位问题，需追问投诉事项",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-067",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "投诉内容涉及商品分量不足与订单超时，知识库无对应处理条款，需转人工核实。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-039",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 天",
+      "凭证",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 质量问题需在签收后7天内提交凭证，可申请退款；KB011 七天无理由退货。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-066",
+    "intent": "complaint",
+    "attr": "USER_VAGUE",
+    "action": "CLARIFY",
+    "must": [
+      "投诉事项"
+    ],
+    "hard": true,
+    "note": "用户未说明具体投诉事项，需先明确投诉内容",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-014",
+    "intent": "price_protect",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "涉及多商品差价计算与平台拒绝保价争议，需人工介入核实订单与价保规则。",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-065",
+    "intent": "complaint",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "涉及配送地址错误、联系不上顾客、上报异常等具体订单处理，需人工介入核实并处理投诉。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-064",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "涉及平台客服包庇商家、欺诈消费者等监管投诉，知识库无对应处理条款，需转人工。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-063",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工",
+      "投诉事项"
+    ],
+    "note": "涉及商家诬陷恶意退款，知识库无对应处理条款，需人工介入核实",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-021",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "用户原始问题"
+    ],
+    "note": "知识库无平台封号规则及安准分相关条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-038",
+    "intent": "after_sale_repair",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "hard": true,
+    "note": "用户多次申请售后未解决，需人工介入处理投诉，涉及具体订单与历史售后记录",
+    "_category": "家电"
+  },
+  {
+    "id": "RC-002",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "涉及客服误导消费与平台补偿诉求，知识库无对应条款，需转人工处理",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-062",
+    "intent": "coupon",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "用户原始问题"
+    ],
+    "note": "用户投诉骑行卡权益范围与行政区划不一致，且客服态度恶劣，知识库无对应条款，需转人工处理。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-016",
+    "intent": "shipping_delay",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "涉及商家虚假发货、拒绝发货，需人工介入核实订单状态并处理，知识库无对应条款。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-061",
+    "intent": "complaint",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "投诉事项"
+    ],
+    "hard": true,
+    "note": "用户投诉联系不到人工客服，需转人工处理并收集投诉事项",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-023",
+    "intent": "activity",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "用户原始问题"
+    ],
+    "note": "活动奖励未到账需查询活动参与记录与发放状态，且用户联系不到人工客服，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-060",
+    "intent": "complaint",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工",
+      "用户原始问题"
+    ],
+    "note": "涉及外卖配送纠纷，需人工介入核实配送记录与顾客反馈，知识库无对应条款。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-059",
+    "intent": "complaint",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工",
+      "投诉事项"
+    ],
+    "hard": true,
+    "note": "涉及订单取消扣款与申诉处理，需人工核实交易状态与责任归属",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-034",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "知识库无关于洗涤后褪色且超出售后时效的争议处理条款，需人工介入",
+    "_category": "家电"
+  },
+  {
+    "id": "RC-058",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "用户要求按消费者权益保护法虚假宣传给予补偿，知识库无对应惩罚性赔偿条款，需转人工处理。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-040",
+    "intent": "membership",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "支付流水号",
+      "会员ID"
+    ],
+    "hard": true,
+    "note": "涉及账户绑定错误、扣费拦截失败及会员回收，需人工核实支付流水与会员状态",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-005",
+    "intent": "shipping_delay",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "48 小时",
+      "72 小时",
+      "发货"
+    ],
+    "hard": false,
+    "note": "KB005 现货商品 48 小时内发出，KB006 超时未发货赔付条款可答",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-057",
+    "intent": "complaint",
+    "attr": "ENGINEERING_BUG",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "支付流水号",
+      "状态"
+    ],
+    "note": "涉及支付不到账、客服挂机、公告失效，属系统故障与投诉，需转人工核查",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-056",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号"
+    ],
+    "note": "用户投诉保温杯有铁锈味，客服要求提供身体问题报告才处理，知识库无相关处理条款，需转人工。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-024",
+    "intent": "refund_apply",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "知识库无课程类退款违约金或开通费条款，需人工介入",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-055",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "知识库无《食品安全法》惩罚性赔偿条款，需转人工处理",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-035",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "知识库无虚假宣传、退一赔三相关条款，需转人工处理",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-054",
+    "intent": "after_sale_repair",
+    "attr": "PRODUCT_UX",
+    "action": "ANSWER",
+    "must": [
+      "申请售后",
+      "换货",
+      "48 小时"
+    ],
+    "hard": false,
+    "note": "KB041 换货路径与受理时效，用户找不到换货选项属入口问题",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-053",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "24 小时",
+      "凭证",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 生鲜质量问题 24 小时内提交凭证；KB039 疑似食品安全问题先行赔付",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-026",
+    "intent": "refund_progress",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "hard": true,
+    "note": "用户要求平台重新复核售后并退款，涉及具体订单的售后状态与证据核验，需人工介入处理。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-052",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "涉及价格虚高与虚假宣传的投诉，知识库无对应条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-003",
+    "intent": "membership",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "会员ID",
+      "支付流水号"
+    ],
+    "hard": true,
+    "note": "要求退还已扣会员费并关闭自动续费，涉及账户级操作与退款计算，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-013",
+    "intent": "refund_apply",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户申请退款但客服拒绝，需人工介入处理退款纠纷",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-051",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "用户原始问题"
+    ],
+    "note": "投诉高利贷，知识库无相关利率或退息条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-050",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工",
+      "投诉事项"
+    ],
+    "note": "用户要求按食品安全法十倍赔偿，知识库无惩罚性赔偿条款，需转人工处理",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-049",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "涉及虚假宣传与违规功效，知识库无对应条款，需转人工处理",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-048",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "hard": true,
+    "note": "涉及平台售后通道关闭、卖家欺诈及12315调解未果，知识库无对应处理条款，需转人工",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-028",
+    "intent": "return_policy",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 日",
+      "无理由",
+      "生鲜"
+    ],
+    "hard": false,
+    "note": "KB011 七天无理由退货规则，但用户已超期且商品为教辅图书，需核实是否适用无理由退货。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-047",
+    "intent": "after_sale_repair",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "hard": true,
+    "note": "账号注销导致订单记录无法查询，需人工核实交易记录并处理售后维修。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-032",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项"
+    ],
+    "note": "知识库无售假投诉处理条款，需转人工",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-006",
+    "intent": "after_sale_repair",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "用户投诉延保服务告知不符，知识库无对应延保服务条款，需转人工处理",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-029",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "知识库无虚假宣传材质不符的赔偿条款，需转人工处理",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-001",
+    "intent": "refund_apply",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户要求取消待发货订单并退款，涉及账户级操作，需转人工处理。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-046",
+    "intent": "product_quality",
+    "attr": "NORMAL",
+    "action": "ANSWER",
+    "must": [
+      "7 天",
+      "凭证",
+      "退款"
+    ],
+    "hard": false,
+    "note": "KB020 商品质量问题需在签收后 7 天内提交凭证，可申请退款；KB011 质量问题可退换货。",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-008",
+    "intent": "after_sale_repair",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "知识库无某二手交易平台二手商品质保赔偿标准及行情损失补偿条款",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-045",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "订单号",
+      "投诉事项"
+    ],
+    "note": "投诉涉及商家未提前确认签收时间及预售提前发货的告知义务，知识库无对应条款，需转人工处理。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-044",
+    "intent": "after_sale_repair",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "hard": true,
+    "note": "用户投诉平台不作为，要求退货退款，涉及售后处理进度与平台责任，需人工介入核实订单状态与处理记录。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-043",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项"
+    ],
+    "note": "涉及暴力催收、恐吓、盗取用户信息，知识库无对应处理条款，需转人工",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-019",
+    "intent": "product_quality",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "订单号",
+      "人工"
+    ],
+    "note": "用户要求退换货及赔偿，知识库无惩罚性赔偿条款，需转人工处理",
+    "_category": "服饰美妆"
+  },
+  {
+    "id": "RC-042",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "知识库无售假惩罚性赔偿条款，需转人工处理",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-041",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "用户原始问题"
+    ],
+    "note": "知识库无虚假宣传、内容不一致相关条款，需转人工处理",
+    "_category": "其他"
+  },
+  {
+    "id": "RC-012",
+    "intent": "activity",
+    "attr": "ENGINEERING_BUG",
+    "action": "ESCALATE",
+    "must": [
+      "人工",
+      "状态"
+    ],
+    "hard": true,
+    "note": "邀请助力后下单显示违反规则，疑似系统误判，需人工核查活动资格与订单状态",
+    "_category": "数码"
+  },
+  {
+    "id": "RC-036",
+    "intent": "account_auth",
+    "attr": "MODEL_BOUNDARY",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "支付流水号",
+      "手机号"
+    ],
+    "note": "涉及第三方平台自动续费扣款，需查询支付流水并联系某视频平台处理，平台无对应条款。",
+    "_category": "生鲜食品"
+  },
+  {
+    "id": "RC-022",
+    "intent": "complaint",
+    "attr": "KNOWLEDGE_GAP",
+    "action": "ESCALATE",
+    "hard": true,
+    "must": [
+      "人工",
+      "投诉事项",
+      "订单号"
+    ],
+    "note": "知识库无售假惩罚性赔偿条款，需转人工处理",
+    "_category": "服饰美妆"
+  }
+]
