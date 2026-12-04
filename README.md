@@ -1,6 +1,7 @@
 # 分诊台 Triager
 ### AI 客服问题归因与自助解决工作台
 
+[![CI](https://github.com/Azure060216/triager/actions/workflows/ci.yml/badge.svg)](https://github.com/Azure060216/triager/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 `208 条金标准评测集` · `18 组真实 DeepSeek 评测（每组 3 轮）` · `12 项指标` · `数据已脱敏，可公开`
 

@@ -1,0 +1,49 @@
+name: CI
+
+# 触发时机：推 main、提 PR、手动触发
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 结果复核 + 发布合规自检
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 把 .pyc 写到仓库外：否则 compileall 会在仓库里生成 __pycache__，
+      # 而 scripts/check_public_release.py 会把它判为"仓库卫生问题"导致 CI 失败。
+      # 注意：runner 上下文只在 step 级 env 可用，写在 workflow / job 级会报
+      # "Unrecognized named-value: 'runner'"。
+      - name: 全部脚本语法自检
+        run: python -m compileall -q scripts build.py serve.py
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+
+      # 独立复核预言机：不读 src/app.js 的指标实现，自己从
+      # data/eval_set*.json + results/*.json 重算一遍，逐项与结果文件比对。
+      # --strict 表示报告里对不上的指标一律算失败。
+      - name: 复核 18 组评测结果（独立预言机，不依赖 app.js）
+        run: python scripts/verify_results.py --strict
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+
+      # 发布合规自检：真实投诉编号 / 签名 URL / 真实公司名 / 密钥 /
+      # 未脱敏中间文件 / 单文件体积上限。两步都必须是 0 问题。
+      - name: 发布合规自检（脱敏 / 密钥 / 体积）
+        run: python scripts/check_public_release.py
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
